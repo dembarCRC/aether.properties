@@ -1,6 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import { Home, TrendingUp, Users, Menu, X, ChevronRight, MapPin, Bed, Bath, DollarSign, Lock, Unlock, Wallet, Map, Activity, Info } from 'lucide-react';
+import { Home, TrendingUp, Users, Menu, X, ChevronRight, MapPin, Bed, Bath, DollarSign, Wallet, Info } from 'lucide-react';
 
 // Mock data
 const properties = [
@@ -67,7 +67,7 @@ const mockUser = {
 
 export default function AetherProperties() {
   const [page, setPage] = useState('home');
-  const [selectedProperty, setSelectedProperty] = useState<any>(null);
+  const [selectedProperty, setSelectedProperty] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [demoMode, setDemoMode] = useState(true);
   const [walletConnected, setWalletConnected] = useState(false);
@@ -240,9 +240,7 @@ export default function AetherProperties() {
     if (!selectedProperty) return null;
     const [amount, setAmount] = useState(1000);
     const [action, setAction] = useState('buy');
-    
-    // Floating Equity State
-    const [equityMode, setEquityMode] = useState('pool'); // 'pool' or 'resale'
+    const [equityMode, setEquityMode] = useState('pool');
 
     return (
       <div className="min-h-screen bg-black pt-24 pb-20 px-4">
@@ -294,7 +292,6 @@ export default function AetherProperties() {
                   </>
                 )}
 
-                {/* Floating Equity Toggle Section */}
                 {action === 'stake' && (
                   <>
                      <div className="bg-black/40 rounded-lg p-4 mb-4 border border-purple-500/20">
@@ -327,7 +324,7 @@ export default function AetherProperties() {
                         ) : (
                             <div className="text-sm text-gray-400">
                                 <p className="mb-2">List your tokens on the secondary market for instant liquidity.</p>
-                                <div className="text-blue-400 font-bold text-lg mb-2">Est. Liquidity: < 10 mins</div>
+                                <div className="text-blue-400 font-bold text-lg mb-2">Est. Liquidity: &lt; 10 mins</div>
                                 <p className="text-xs text-gray-600 italic">Resale subject to 1.5% platform fee per Aether ToS.</p>
                             </div>
                         )}
@@ -350,7 +347,6 @@ export default function AetherProperties() {
       <div className="max-w-6xl mx-auto">
         <h1 className="text-4xl font-bold text-white mb-8">Your Portfolio</h1>
 
-        {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
           <div className="bg-gradient-to-br from-purple-500/10 to-blue-500/10 border border-purple-500/30 rounded-xl p-6">
             <div className="text-gray-400 text-sm mb-2">Total Tokens</div>
@@ -362,7 +358,6 @@ export default function AetherProperties() {
           </div>
         </div>
 
-        {/* DaaS Heat Map Section */}
         <div className="mb-12">
            <div className="flex items-center justify-between mb-6">
                <h2 className="text-2xl font-bold text-white">Developer Insights (DaaS)</h2>
@@ -370,7 +365,6 @@ export default function AetherProperties() {
            </div>
            
            <div className="bg-black border border-purple-500/30 rounded-xl overflow-hidden relative">
-               {/* Simulated Map Visual */}
                <div className="relative h-64 md:h-80 w-full bg-gray-900">
                   <img 
                     src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop" 
@@ -379,12 +373,10 @@ export default function AetherProperties() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
                   
-                  {/* Heatmap Points */}
                   <div className="absolute top-1/3 left-1/4 w-24 h-24 bg-purple-500/30 rounded-full blur-xl animate-pulse"></div>
                   <div className="absolute top-1/2 left-1/2 w-32 h-32 bg-blue-500/30 rounded-full blur-xl animate-pulse delay-75"></div>
                   <div className="absolute bottom-1/3 right-1/4 w-20 h-20 bg-pink-500/30 rounded-full blur-xl animate-pulse delay-150"></div>
                   
-                  {/* Data Overlay */}
                   <div className="absolute bottom-6 left-6 right-6">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                           <div className="bg-black/80 backdrop-blur border border-purple-500/30 p-4 rounded-lg">
@@ -419,8 +411,6 @@ export default function AetherProperties() {
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 text-center">How Aether Works</h1>
         <p className="text-xl text-gray-400 mb-16 text-center">Three simple steps to start investing in premium real estate</p>
-        
-        {/* Simple content placeholder for length */}
         <div className="text-center text-gray-500">
             [How It Works content remains unchanged for MVP]
         </div>
@@ -446,4 +436,3 @@ export default function AetherProperties() {
     </div>
   );
 }
-EOF
