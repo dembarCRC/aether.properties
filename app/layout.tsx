@@ -1,33 +1,24 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer"; // <--- Import the Footer
+import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: "Aether Properties",
-  description: "Modern Real Estate Solutions",
-};
+  title: 'Aether Properties',
+  description: 'Premium Fractional Real Estate',
+}
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: {
+  children: React.ReactNode
+}) {
   return (
     <html lang="en">
-      <body className={`${inter.className} min-h-screen flex flex-col`}>
-        <Navbar />
-        
-        {/* Main content grows to fill space */}
-        <main className="flex-grow">
-          {children}
-        </main>
-        
-        <Footer /> {/* <--- Add Footer at the bottom */}
+      <body className={inter.className}>
+        {children}
       </body>
     </html>
-  );
+  )
 }
