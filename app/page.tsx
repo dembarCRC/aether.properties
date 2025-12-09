@@ -137,14 +137,13 @@ export default function Page() {
               priority
             />
           </div>
-          {/* FIX 1: Redundant text removed */}
         </Link>
 
-        {/* Desktop Menu */}
+        {/* Desktop Menu - FIX: Links now point to '#' to prevent 404s */}
         <div className="hidden lg:flex items-center gap-10 font-medium text-slate-500 text-lg">
-          <Link href="/marketplace" className="hover:text-blue-600 transition-colors">Marketplace</Link>
-          <Link href="/dashboard" className="hover:text-blue-600 transition-colors">Dashboard</Link>
-          <Link href="/about" className="hover:text-blue-600 transition-colors">About</Link>
+          <Link href="#" className="hover:text-blue-600 transition-colors">Marketplace</Link>
+          <Link href="#" className="hover:text-blue-600 transition-colors">Dashboard</Link>
+          <Link href="#" className="hover:text-blue-600 transition-colors">About</Link>
         </div>
 
         {/* Action Button */}
@@ -179,7 +178,8 @@ export default function Page() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-24">
-            <Link href="/marketplace" className="w-full sm:w-auto px-10 py-5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-bold text-xl shadow-2xl shadow-slate-900/20 transition-all hover:-translate-y-1 flex items-center justify-center gap-3">
+            {/* FIX: Changed href to '#' to prevent 404 */}
+            <Link href="#" className="w-full sm:w-auto px-10 py-5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-bold text-xl shadow-2xl shadow-slate-900/20 transition-all hover:-translate-y-1 flex items-center justify-center gap-3">
               View Properties
               <ArrowRight className="w-6 h-6" />
             </Link>
@@ -206,7 +206,8 @@ export default function Page() {
                 <h2 className="text-3xl font-bold text-slate-900">Featured Assets</h2>
                 <p className="text-slate-500 mt-2">Premium properties currently open for investment.</p>
               </div>
-              <Link href="/marketplace" className="hidden md:flex text-blue-600 font-bold hover:underline">
+              {/* FIX: Changed href to '#' to prevent 404 */}
+              <Link href="#" className="hidden md:flex text-blue-600 font-bold hover:underline">
                 View all properties →
               </Link>
             </div>
@@ -227,7 +228,6 @@ export default function Page() {
 
       {/* Footer */}
       <footer className="bg-white border-t border-slate-200 py-12 text-center">
-        {/* FIX 2: Updated year to 2025 */}
         <p className="text-slate-400">© 2025 Aether Properties. All rights reserved.</p>
       </footer>
     </div>
