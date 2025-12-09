@@ -1,7 +1,7 @@
-'use client'; // Required for the click interactions
+'use client';
 
 import React, { useState } from 'react';
-import { Home, TrendingUp, Users, Wallet, ArrowRight, PlayCircle, MapPin, Bed, Bath, Square, ArrowLeft } from 'lucide-react';
+import { Home, TrendingUp, Users, Wallet, ArrowRight, PlayCircle, MapPin, Bed, Bath, Square, ArrowLeft, Globe, Database, Zap, Shield, X, AlertCircle } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -9,43 +9,254 @@ import Link from 'next/link';
 const PROPERTIES = [
   {
     id: 1,
-    title: "The Malibu Modern",
-    location: "Malibu, California",
-    price: "$14,500,000",
-    sharePrice: "$50",
-    imageSrc: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
-    beds: 5,
-    baths: 4,
-    sqft: "4,200"
+    title: "Villa Azure",
+    location: "Canggu, Bali",
+    country: "Indonesia",
+    price: "$2,000,000",
+    sharePrice: "$1",
+    imageSrc: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800",
+    beds: 4,
+    baths: 5,
+    sqft: "4,200",
+    apy: 8,
+    redemptions: 127
   },
   {
     id: 2,
-    title: "Aspen Ski Lodge",
-    location: "Aspen, Colorado",
-    price: "$8,200,000",
-    sharePrice: "$50",
-    imageSrc: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-    beds: 6,
-    baths: 5,
-    sqft: "5,500"
+    title: "Casa Luz",
+    location: "Príncipe Real, Lisbon",
+    country: "Portugal",
+    price: "$1,800,000",
+    sharePrice: "$1",
+    imageSrc: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",
+    beds: 3,
+    baths: 3,
+    sqft: "2,800",
+    apy: 7,
+    redemptions: 93
   },
   {
     id: 3,
-    title: "Miami Penthouse",
-    location: "Miami, Florida",
-    price: "$5,900,000",
-    sharePrice: "$50",
-    imageSrc: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
-    beds: 3,
-    baths: 3,
-    sqft: "2,800"
+    title: "Hacienda Sol",
+    location: "Tulum, Mexico",
+    country: "Mexico",
+    price: "$2,200,000",
+    sharePrice: "$1",
+    imageSrc: "https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=800",
+    beds: 5,
+    baths: 4,
+    sqft: "5,500",
+    apy: 9,
+    redemptions: 81
   }
 ];
 
 export default function Page() {
   const [selectedProperty, setSelectedProperty] = useState<any>(null);
+  const [activeTab, setActiveTab] = useState<'buy' | 'stake' | 'redeem' | 'floating'>('buy');
+  const [floatingMode, setFloatingMode] = useState<'resale' | 'pool'>('resale');
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
+  const [currentPage, setCurrentPage] = useState<'home' | 'developers'>('home');
 
-  // --- DETAILS VIEW ---
+  // --- DISCLAIMER MODAL ---
+  const DisclaimerModal = () => (
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-3xl max-w-2xl w-full p-8 shadow-2xl">
+        <div className="flex items-start gap-4 mb-6">
+          <div className="bg-amber-100 p-3 rounded-xl">
+            <AlertCircle className="w-6 h-6 text-amber-600" />
+          </div>
+          <div className="flex-1">
+            <h3 className="text-2xl font-bold text-slate-900 mb-2">Floating Equity Disclaimer</h3>
+            <p className="text-slate-600 leading-relaxed">
+              Floating Equity is <strong>user-facilitated</strong>. The platform enables transactions only. 
+              You assume all risks and rewards associated with resale or pool deposits. 
+              No guarantees are provided on liquidity, yields, or redemption priority.
+            </p>
+            <p className="text-slate-600 leading-relaxed mt-4">
+              By proceeding, you acknowledge that you have read and agree to our Terms of Service.
+            </p>
+          </div>
+        </div>
+        <button 
+          onClick={() => setShowDisclaimer(false)}
+          className="w-full py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-colors"
+        >
+          I Understand
+        </button>
+      </div>
+    </div>
+  );
+
+  // --- DEVELOPERS PAGE ---
+  if (currentPage === 'developers') {
+    return (
+      <div className="min-h-screen bg-white text-slate-900 font-sans">
+        <nav className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-white sticky top-0 z-50">
+          <button 
+            onClick={() => setCurrentPage('home')}
+            className="flex items-center gap-2 text-slate-600 hover:text-blue-600 font-bold transition-colors"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            Back to Home
+          </button>
+          <span className="font-bold text-lg">For Developers</span>
+          <div className="w-20"></div>
+        </nav>
+
+        <main className="max-w-7xl mx-auto px-6 py-20">
+          {/* Hero */}
+          <div className="text-center mb-20">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-sm font-bold mb-6">
+              <Database className="w-4 h-4" />
+              Data-as-a-Service (DaaS)
+            </div>
+            <h1 className="text-6xl font-extrabold text-slate-900 mb-6">
+              Proprietary Market Intelligence<br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                For Real Estate Developers
+              </span>
+            </h1>
+            <p className="text-2xl text-slate-500 max-w-3xl mx-auto">
+              Access on-chain demand data showing where digital nomads actually want to live. 
+              Make data-driven decisions for your next development.
+            </p>
+          </div>
+
+          {/* Heat Map Visualization */}
+          <div className="mb-20">
+            <h2 className="text-3xl font-bold text-slate-900 mb-6">Live Demand Heat Map</h2>
+            <div className="bg-slate-100 rounded-3xl p-12 border border-slate-200">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="bg-white p-8 rounded-2xl shadow-lg">
+                  <div className="text-4xl mb-4">🔥</div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">Canggu, Bali</h3>
+                  <div className="text-3xl font-bold text-red-600 mb-2">127</div>
+                  <p className="text-slate-500">Redemptions (3 months)</p>
+                </div>
+                <div className="bg-white p-8 rounded-2xl shadow-lg">
+                  <div className="text-4xl mb-4">🔥</div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">Príncipe Real, Lisbon</h3>
+                  <div className="text-3xl font-bold text-orange-600 mb-2">93</div>
+                  <p className="text-slate-500">Redemptions (3 months)</p>
+                </div>
+                <div className="bg-white p-8 rounded-2xl shadow-lg">
+                  <div className="text-4xl mb-4">🔥</div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">Tulum, Mexico</h3>
+                  <div className="text-3xl font-bold text-amber-600 mb-2">81</div>
+                  <p className="text-slate-500">Redemptions (3 months)</p>
+                </div>
+              </div>
+              <p className="text-center text-slate-500 mt-8 text-sm">
+                Real-time on-chain data showing actual digital nomad demand patterns
+              </p>
+            </div>
+          </div>
+
+          {/* Subscription Tiers */}
+          <div className="mb-20">
+            <h2 className="text-3xl font-bold text-slate-900 mb-12 text-center">Subscription Plans</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {/* Starter */}
+              <div className="bg-white border-2 border-slate-200 rounded-3xl p-8 hover:border-blue-600 transition-all">
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">Starter</h3>
+                <div className="text-4xl font-bold text-slate-900 mb-1">$5K<span className="text-lg text-slate-500">/mo</span></div>
+                <p className="text-slate-500 mb-8">Essential market insights</p>
+                <ul className="space-y-3 mb-8">
+                  <li className="flex items-start gap-2">
+                    <span className="text-emerald-600 font-bold">✓</span>
+                    <span className="text-slate-600">Monthly heat maps</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-emerald-600 font-bold">✓</span>
+                    <span className="text-slate-600">Top 20 locations</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-emerald-600 font-bold">✓</span>
+                    <span className="text-slate-600">Basic demand trends</span>
+                  </li>
+                </ul>
+                <button className="w-full py-3 border-2 border-slate-900 text-slate-900 rounded-xl font-bold hover:bg-slate-900 hover:text-white transition-colors">
+                  Get Started
+                </button>
+              </div>
+
+              {/* Professional */}
+              <div className="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-3xl p-8 text-white transform scale-105 shadow-2xl">
+                <div className="bg-white/20 rounded-full px-3 py-1 text-xs font-bold w-fit mb-4">MOST POPULAR</div>
+                <h3 className="text-2xl font-bold mb-2">Professional</h3>
+                <div className="text-4xl font-bold mb-1">$25K<span className="text-lg opacity-80">/mo</span></div>
+                <p className="opacity-90 mb-8">Advanced analytics & API</p>
+                <ul className="space-y-3 mb-8">
+                  <li className="flex items-start gap-2">
+                    <span className="font-bold">✓</span>
+                    <span>Real-time heat maps</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="font-bold">✓</span>
+                    <span>Full location data</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="font-bold">✓</span>
+                    <span>Predictive demand modeling</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="font-bold">✓</span>
+                    <span>API access</span>
+                  </li>
+                </ul>
+                <button className="w-full py-3 bg-white text-blue-600 rounded-xl font-bold hover:bg-slate-100 transition-colors">
+                  Get Started
+                </button>
+              </div>
+
+              {/* Enterprise */}
+              <div className="bg-white border-2 border-slate-200 rounded-3xl p-8 hover:border-blue-600 transition-all">
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">Enterprise</h3>
+                <div className="text-4xl font-bold text-slate-900 mb-1">$50K<span className="text-lg text-slate-500">/mo</span></div>
+                <p className="text-slate-500 mb-8">White-glove service</p>
+                <ul className="space-y-3 mb-8">
+                  <li className="flex items-start gap-2">
+                    <span className="text-emerald-600 font-bold">✓</span>
+                    <span className="text-slate-600">Everything in Professional</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-emerald-600 font-bold">✓</span>
+                    <span className="text-slate-600">Custom analysis</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-emerald-600 font-bold">✓</span>
+                    <span className="text-slate-600">Co-development opportunities</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-emerald-600 font-bold">✓</span>
+                    <span className="text-slate-600">Dedicated success manager</span>
+                  </li>
+                </ul>
+                <button className="w-full py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-colors">
+                  Contact Sales
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-12 text-center text-white">
+            <h2 className="text-4xl font-bold mb-4">6 Months Free for Pilot Partners</h2>
+            <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
+              Be among the first developers to access our proprietary demand intelligence. 
+              Limited spots available.
+            </p>
+            <button className="bg-white text-slate-900 px-10 py-4 rounded-xl font-bold text-lg hover:bg-slate-100 transition-colors">
+              Schedule a Demo
+            </button>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // --- PROPERTY DETAILS VIEW ---
   if (selectedProperty) {
     return (
       <div className="min-h-screen bg-white text-slate-900 font-sans">
@@ -72,13 +283,20 @@ export default function Page() {
             </div>
             
             <div className="flex flex-col justify-center">
-              <div className="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-bold mb-4 w-fit">
-                OPEN FOR FUNDING
+              <div className="flex items-center gap-3 mb-4">
+                <div className="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-bold">
+                  OPEN FOR FUNDING
+                </div>
+                <div className="inline-block px-4 py-1 rounded-full bg-red-100 text-red-700 text-sm font-bold flex items-center gap-1">
+                  <span className="animate-pulse">🔥</span>
+                  {selectedProperty.redemptions} Redemptions
+                </div>
               </div>
+              
               <h1 className="text-5xl font-extrabold text-slate-900 mb-2">{selectedProperty.title}</h1>
               <div className="flex items-center text-slate-500 text-xl mb-8">
                 <MapPin className="w-5 h-5 mr-2" />
-                {selectedProperty.location}
+                {selectedProperty.location}, {selectedProperty.country}
               </div>
 
               <div className="grid grid-cols-3 gap-6 mb-8">
@@ -96,24 +314,167 @@ export default function Page() {
                 </div>
               </div>
 
+              {/* Investment Options Tabs */}
               <div className="p-8 border border-slate-200 rounded-3xl bg-white shadow-lg">
-                <div className="flex justify-between items-end mb-6">
-                   <div>
-                      <p className="text-slate-500 font-medium mb-1">Total Property Value</p>
-                      <p className="text-3xl font-extrabold text-slate-900">{selectedProperty.price}</p>
-                   </div>
-                   <div className="text-right">
-                      <p className="text-slate-500 font-medium mb-1">Share Price</p>
-                      <p className="text-3xl font-bold text-blue-600">{selectedProperty.sharePrice}</p>
-                   </div>
+                <div className="flex gap-2 mb-6 border-b border-slate-200">
+                  <button 
+                    onClick={() => setActiveTab('buy')}
+                    className={`flex-1 py-3 font-bold transition-colors ${activeTab === 'buy' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-slate-400'}`}
+                  >
+                    Buy
+                  </button>
+                  <button 
+                    onClick={() => setActiveTab('stake')}
+                    className={`flex-1 py-3 font-bold transition-colors ${activeTab === 'stake' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-slate-400'}`}
+                  >
+                    Stake
+                  </button>
+                  <button 
+                    onClick={() => setActiveTab('redeem')}
+                    className={`flex-1 py-3 font-bold transition-colors ${activeTab === 'redeem' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-slate-400'}`}
+                  >
+                    Redeem
+                  </button>
+                  <button 
+                    onClick={() => setActiveTab('floating')}
+                    className={`flex-1 py-3 font-bold transition-colors relative ${activeTab === 'floating' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-slate-400'}`}
+                  >
+                    Floating
+                    <span className="absolute -top-1 -right-1 bg-emerald-500 text-white text-xs px-1.5 py-0.5 rounded-full">NEW</span>
+                  </button>
                 </div>
-                <button className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-blue-600/30">
-                  Invest Now
-                </button>
+
+                {/* Buy Tab */}
+                {activeTab === 'buy' && (
+                  <div>
+                    <div className="flex justify-between items-end mb-6">
+                       <div>
+                          <p className="text-slate-500 font-medium mb-1">Total Property Value</p>
+                          <p className="text-3xl font-extrabold text-slate-900">{selectedProperty.price}</p>
+                       </div>
+                       <div className="text-right">
+                          <p className="text-slate-500 font-medium mb-1">Token Price</p>
+                          <p className="text-3xl font-bold text-blue-600">{selectedProperty.sharePrice}</p>
+                       </div>
+                    </div>
+                    <input 
+                      type="number" 
+                      placeholder="Amount ($)"
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl mb-4 font-semibold text-lg focus:border-blue-600 focus:outline-none"
+                    />
+                    <button className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-blue-600/30">
+                      Buy Tokens (Demo)
+                    </button>
+                  </div>
+                )}
+
+                {/* Stake Tab */}
+                {activeTab === 'stake' && (
+                  <div>
+                    <p className="text-slate-600 mb-4">Stake tokens to earn <span className="font-bold text-emerald-600">{selectedProperty.apy}% APY</span> from rental income</p>
+                    <input 
+                      type="number" 
+                      placeholder="Tokens to stake"
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl mb-4 font-semibold text-lg focus:border-blue-600 focus:outline-none"
+                    />
+                    <button className="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-lg transition-all shadow-lg">
+                      Stake Tokens (Demo)
+                    </button>
+                  </div>
+                )}
+
+                {/* Redeem Tab */}
+                {activeTab === 'redeem' && (
+                  <div>
+                    <p className="text-slate-600 mb-4">Redeem tokens for stays at this property</p>
+                    <input 
+                      type="number" 
+                      placeholder="Number of nights"
+                      defaultValue={7}
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl mb-4 font-semibold text-lg focus:border-blue-600 focus:outline-none"
+                    />
+                    <div className="text-sm text-slate-500 mb-4">
+                      Cost: <span className="text-slate-900 font-bold">5,000 tokens</span> (~$5,000)
+                    </div>
+                    <button className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-lg transition-all shadow-lg">
+                      Book Stay (Demo)
+                    </button>
+                  </div>
+                )}
+
+                {/* Floating Equity Tab */}
+                {activeTab === 'floating' && (
+                  <div>
+                    <div className="flex gap-3 mb-6">
+                      <button 
+                        onClick={() => setFloatingMode('resale')}
+                        className={`flex-1 py-3 rounded-xl font-bold transition-all ${floatingMode === 'resale' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}`}
+                      >
+                        Resale
+                      </button>
+                      <button 
+                        onClick={() => setFloatingMode('pool')}
+                        className={`flex-1 py-3 rounded-xl font-bold transition-all ${floatingMode === 'pool' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}`}
+                      >
+                        Pool
+                      </button>
+                    </div>
+
+                    {floatingMode === 'resale' && (
+                      <div>
+                        <p className="text-slate-600 mb-4">List your partial stake for instant liquidity</p>
+                        <input 
+                          type="number" 
+                          placeholder="Tokens to list"
+                          className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl mb-3 font-semibold text-lg focus:border-blue-600 focus:outline-none"
+                        />
+                        <input 
+                          type="number" 
+                          placeholder="Your asking price"
+                          className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl mb-4 font-semibold text-lg focus:border-blue-600 focus:outline-none"
+                        />
+                        <div className="text-sm text-slate-500 mb-4">Platform fee: 1-2%</div>
+                        <button 
+                          onClick={() => setShowDisclaimer(true)}
+                          className="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-lg transition-all shadow-lg"
+                        >
+                          List for Resale (Demo)
+                        </button>
+                      </div>
+                    )}
+
+                    {floatingMode === 'pool' && (
+                      <div>
+                        <p className="text-slate-600 mb-4">Deposit into aether.yield for compounded returns</p>
+                        <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-4">
+                          <div className="font-bold text-emerald-900 mb-1">Benefits:</div>
+                          <ul className="text-sm text-emerald-800 space-y-1">
+                            <li>• {selectedProperty.apy}% APY + compounding</li>
+                            <li>• Priority booking access</li>
+                            <li>• Withdraw anytime</li>
+                          </ul>
+                        </div>
+                        <input 
+                          type="number" 
+                          placeholder="Tokens to pool"
+                          className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl mb-4 font-semibold text-lg focus:border-blue-600 focus:outline-none"
+                        />
+                        <button 
+                          onClick={() => setShowDisclaimer(true)}
+                          className="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-lg transition-all shadow-lg"
+                        >
+                          Deposit to Pool (Demo)
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>
         </main>
+
+        {showDisclaimer && <DisclaimerModal />}
       </div>
     );
   }
@@ -125,9 +486,7 @@ export default function Page() {
       {/* Navigation Bar */}
       <nav className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-white/95 backdrop-blur-md sticky top-0 z-50">
         
-        {/* LOGO SECTION */}
         <Link href="/" className="flex items-center gap-4 hover:opacity-90 transition-opacity">
-          {/* Logo Container (3x bigger: w-72 h-72) */}
           <div className="relative w-72 h-72">
             <Image 
               src="/logo.png" 
@@ -139,14 +498,12 @@ export default function Page() {
           </div>
         </Link>
 
-        {/* Desktop Menu - FIX: Links now point to '#' to prevent 404s */}
         <div className="hidden lg:flex items-center gap-10 font-medium text-slate-500 text-lg">
           <Link href="#" className="hover:text-blue-600 transition-colors">Marketplace</Link>
-          <Link href="#" className="hover:text-blue-600 transition-colors">Dashboard</Link>
+          <button onClick={() => setCurrentPage('developers')} className="hover:text-blue-600 transition-colors">For Developers</button>
           <Link href="#" className="hover:text-blue-600 transition-colors">About</Link>
         </div>
 
-        {/* Action Button */}
         <button className="hidden sm:flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-blue-600/30 active:scale-95">
           <Wallet className="w-5 h-5" />
           <span>Connect Wallet</span>
@@ -173,13 +530,12 @@ export default function Page() {
           </h1>
 
           <p className="text-2xl text-slate-500 max-w-2xl mx-auto mb-12 leading-relaxed font-light">
-            Invest in fractional ownership of luxury vacation homes. <br className="hidden md:block"/>
-            Earn passive income. Stay in what you own.
+            Fractional ownership meets experiential utility. <br className="hidden md:block"/>
+            Earn passive income OR stay at properties you own.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-24">
-            {/* FIX: Changed href to '#' to prevent 404 */}
-            <Link href="#" className="w-full sm:w-auto px-10 py-5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-bold text-xl shadow-2xl shadow-slate-900/20 transition-all hover:-translate-y-1 flex items-center justify-center gap-3">
+            <Link href="#properties" className="w-full sm:w-auto px-10 py-5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-bold text-xl shadow-2xl shadow-slate-900/20 transition-all hover:-translate-y-1 flex items-center justify-center gap-3">
               View Properties
               <ArrowRight className="w-6 h-6" />
             </Link>
@@ -189,24 +545,63 @@ export default function Page() {
             </button>
           </div>
 
-          {/* STATS GRID */}
+          {/* UPDATED STATS GRID - Matching v3.2 */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <StatCard icon={<Wallet className="w-8 h-8 text-emerald-600" />} value="$6.2M" label="Value Locked" />
-            <StatCard icon={<Home className="w-8 h-8 text-blue-600" />} value="14" label="Active Properties" />
-            <StatCard icon={<TrendingUp className="w-8 h-8 text-indigo-600" />} value="8.4%" label="Average APY" />
-            <StatCard icon={<Users className="w-8 h-8 text-purple-600" />} value="247" label="Investors" />
+            <StatCard icon={<Globe className="w-8 h-8 text-emerald-600" />} value="$2.7T" label="Market Intersection" />
+            <StatCard icon={<Users className="w-8 h-8 text-blue-600" />} value="40M" label="Digital Nomads" />
+            <StatCard icon={<TrendingUp className="w-8 h-8 text-indigo-600" />} value="6-10%" label="APY Range" />
+            <StatCard icon={<Database className="w-8 h-8 text-purple-600" />} value="$50K" label="DaaS Revenue/mo" />
+          </div>
+        </section>
+
+        {/* COMPETITIVE MOAT SECTION - NEW */}
+        <section className="bg-gradient-to-br from-slate-900 to-slate-800 py-24 text-white">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold mb-4">Our Unfair Advantage</h2>
+              <p className="text-xl text-slate-300">Four moats that make us impossible to replicate</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all">
+                <Database className="w-12 h-12 text-blue-400 mb-4" />
+                <h3 className="text-xl font-bold mb-2">Data Network Effect</h3>
+                <p className="text-slate-300 text-sm mb-3">Every booking creates proprietary demand data</p>
+                <div className="text-xs text-blue-400 font-bold">24-36 months to replicate</div>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all">
+                <Zap className="w-12 h-12 text-emerald-400 mb-4" />
+                <h3 className="text-xl font-bold mb-2">Dual-Utility Flywheel</h3>
+                <p className="text-slate-300 text-sm mb-3">Yield + Lifestyle + Floating Equity combined</p>
+                <div className="text-xs text-emerald-400 font-bold">IMPOSSIBLE to copy</div>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all">
+                <TrendingUp className="w-12 h-12 text-purple-400 mb-4" />
+                <h3 className="text-xl font-bold mb-2">Polygon Advantage</h3>
+                <p className="text-slate-300 text-sm mb-3">$0.01 transactions vs $50 on Ethereum</p>
+                <div className="text-xs text-purple-400 font-bold">Full migration pain</div>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all">
+                <Shield className="w-12 h-12 text-amber-400 mb-4" />
+                <h3 className="text-xl font-bold mb-2">Brand Lock-in</h3>
+                <p className="text-slate-300 text-sm mb-3">Community + experiences = sticky users</p>
+                <div className="text-xs text-amber-400 font-bold">3-5 years to replicate</div>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* FEATURED PROPERTIES SECTION */}
-        <section className="bg-slate-50 py-24 border-t border-slate-200">
+        <section id="properties" className="bg-slate-50 py-24 border-t border-slate-200">
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex items-center justify-between mb-12">
               <div>
-                <h2 className="text-3xl font-bold text-slate-900">Featured Assets</h2>
-                <p className="text-slate-500 mt-2">Premium properties currently open for investment.</p>
+                <h2 className="text-3xl font-bold text-slate-900">Featured Properties</h2>
+                <p className="text-slate-500 mt-2">Premium assets currently open for investment with live demand data</p>
               </div>
-              {/* FIX: Changed href to '#' to prevent 404 */}
               <Link href="#" className="hidden md:flex text-blue-600 font-bold hover:underline">
                 View all properties →
               </Link>
@@ -224,11 +619,115 @@ export default function Page() {
           </div>
         </section>
 
+        {/* MARKET TAILWINDS SECTION - NEW */}
+        <section className="py-24 bg-white">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold text-slate-900 mb-4">Perfect Timing</h2>
+              <p className="text-xl text-slate-500">Major market tailwinds accelerating tokenized real estate</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+                <div className="text-4xl mb-4">🏛️</div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">Pro-Crypto Policy</h3>
+                <p className="text-slate-600">Trump's executive orders (Jan 2025) + SEC Chair Gensler predicts full tokenization by 2027</p>
+              </div>
+
+              <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+                <div className="text-4xl mb-4">🏦</div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">Institutional Adoption</h3>
+                <p className="text-slate-600">BlackRock BUIDL: $2.9B in tokenized assets. JPMorgan, Goldman Sachs entering RWA space</p>
+              </div>
+
+              <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+                <div className="text-4xl mb-4">💼</div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">Remote Work Revolution</h3>
+                <p className="text-slate-600">40M digital nomads today → projected 1B "work-from-anywhere" by 2035</p>
+              </div>
+
+              <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+                <div className="text-4xl mb-4">📈</div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">RWA Growth</h3>
+                <p className="text-slate-600">Tokenized real estate: $16B today → $4T by 2035 (Deloitte)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA SECTION */}
+        <section className="bg-gradient-to-br from-blue-600 to-indigo-600 py-24 text-white">
+          <div className="max-w-4xl mx-auto px-6 text-center">
+            <h2 className="text-5xl font-bold mb-6">Ready to Invest?</h2>
+            <p className="text-2xl mb-12 opacity-90">
+              Join 2,500+ investors on the waitlist for our mainnet launch
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button className="px-10 py-5 bg-white text-blue-600 rounded-2xl font-bold text-xl hover:bg-slate-100 transition-all shadow-2xl">
+                Join Waitlist
+              </button>
+              <button 
+                onClick={() => setCurrentPage('developers')}
+                className="px-10 py-5 bg-transparent border-2 border-white text-white rounded-2xl font-bold text-xl hover:bg-white/10 transition-all"
+              >
+                For Developers →
+              </button>
+            </div>
+          </div>
+        </section>
+
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-slate-200 py-12 text-center">
-        <p className="text-slate-400">© 2025 Aether Properties. All rights reserved.</p>
+      <footer className="bg-slate-900 text-white py-16">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div>
+              <div className="text-2xl font-bold mb-4">Aether Properties</div>
+              <p className="text-slate-400 text-sm">Democratizing access to premium real estate through blockchain technology</p>
+            </div>
+            
+            <div>
+              <div className="font-bold mb-4">Platform</div>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li><Link href="#" className="hover:text-white transition-colors">Marketplace</Link></li>
+                <li><Link href="#" className="hover:text-white transition-colors">Dashboard</Link></li>
+                <li><button onClick={() => setCurrentPage('developers')} className="hover:text-white transition-colors">For Developers</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <div className="font-bold mb-4">Ecosystem</div>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li className="flex items-center gap-2">aether.properties <span className="text-xs bg-emerald-600 px-2 py-0.5 rounded">LIVE</span></li>
+                <li className="flex items-center gap-2">aether.yield <span className="text-xs bg-amber-600 px-2 py-0.5 rounded">Q2 2026</span></li>
+                <li className="flex items-center gap-2">aether.data <span className="text-xs bg-amber-600 px-2 py-0.5 rounded">Q3 2026</span></li>
+                <li className="text-slate-500">aether.stays (2027)</li>
+                <li className="text-slate-500">aetherDAO (2027)</li>
+                <li className="text-slate-500">aether.lux (2028)</li>
+              </ul>
+            </div>
+
+            <div>
+              <div className="font-bold mb-4">Company</div>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li><Link href="#" className="hover:text-white transition-colors">About</Link></li>
+                <li><Link href="#" className="hover:text-white transition-colors">Blog</Link></li>
+                <li><Link href="#" className="hover:text-white transition-colors">Investors</Link></li>
+                <li><Link href="#" className="hover:text-white transition-colors">Careers</Link></li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-slate-400 text-sm">© 2025 Aether Properties. All rights reserved.</p>
+            <div className="flex gap-6 text-slate-400 text-sm">
+              <Link href="#" className="hover:text-white transition-colors">Privacy</Link>
+              <Link href="#" className="hover:text-white transition-colors">Terms</Link>
+              <Link href="#" className="hover:text-white transition-colors">Legal</Link>
+            </div>
+          </div>
+        </div>
       </footer>
     </div>
   );
@@ -259,13 +758,16 @@ function PropertyCard({ data, onClick }: any) {
           <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-xs font-bold text-emerald-600 shadow-sm">
             OPEN FOR FUNDING
           </div>
+          <div className="absolute top-4 right-4 bg-red-500/90 backdrop-blur px-3 py-1 rounded-lg text-xs font-bold text-white shadow-sm flex items-center gap-1">
+            🔥 {data.redemptions}
+          </div>
         </div>
         
         <div className="p-6">
           <h3 className="text-xl font-bold text-slate-900 mb-1">{data.title}</h3>
           <div className="flex items-center text-slate-500 text-sm mb-4">
             <MapPin className="w-4 h-4 mr-1" />
-            {data.location}
+            {data.location}, {data.country}
           </div>
           
           <div className="grid grid-cols-3 gap-4 py-4 border-t border-slate-100 mb-4">
@@ -283,15 +785,20 @@ function PropertyCard({ data, onClick }: any) {
             </div>
           </div>
 
-          <div className="flex items-center justify-between">
-              <div>
-                  <p className="text-xs text-slate-500 font-semibold uppercase">Share Price</p>
-                  <p className="text-lg font-bold text-blue-600">{data.sharePrice}</p>
-              </div>
-              <button className="bg-slate-900 text-white px-5 py-2 rounded-xl font-bold text-sm hover:bg-blue-600 transition-colors">
-                  View Details
-              </button>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <p className="text-xs text-slate-500 font-semibold">APY</p>
+              <p className="text-lg font-bold text-emerald-600">{data.apy}%</p>
+            </div>
+            <div>
+              <p className="text-xs text-slate-500 font-semibold">Token Price</p>
+              <p className="text-lg font-bold text-blue-600">{data.sharePrice}</p>
+            </div>
           </div>
+
+          <button className="w-full bg-slate-900 text-white px-5 py-3 rounded-xl font-bold text-sm hover:bg-blue-600 transition-colors">
+            View Details
+          </button>
         </div>
       </div>
     </div>
