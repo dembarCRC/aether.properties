@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingUp, Users, Wallet, ArrowRight, PlayCircle, Home } from 'lucide-react';
+import { Home, TrendingUp, Users, Wallet, ArrowRight, PlayCircle, MapPin, Bed, Bath, Square } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -7,195 +7,195 @@ export default function Page() {
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-100 flex flex-col">
       
-      {/* Navigation Bar */}
-      <nav className="flex items-center justify-between px-6 py-6 border-b border-slate-100 bg-white/80 backdrop-blur-md sticky top-0 z-50">
+      {/* Navigation Bar - Taller & Huge Logo */}
+      <nav className="flex items-center justify-between px-6 py-8 border-b border-slate-100 bg-white/95 backdrop-blur-md sticky top-0 z-50">
         
-        {/* LOGO SECTION - Now using Image */}
-        <div className="flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer">
-          {/* OPTION A: Use your uploaded Image Logo 
-             Ensure you have a file named 'logo.png' in your public folder
-          */}
-          <div className="relative w-10 h-10 md:w-12 md:h-12">
-            {/* If your logo isn't loading, uncomment the next line to debug or swap back to the Icon */}
-            {/* <Home className="w-8 h-8 text-blue-600" /> */} 
-            
-            {/* Make sure to add 'logo.png' to your public folder! */}
-            <Image 
-              src="/logo.png" 
-              alt="Aether Logo" 
-              fill
-              className="object-contain"
-              priority
-            />
+        {/* LOGO SECTION - SCALED UP 4X */}
+        <div className="flex items-center gap-4 hover:opacity-80 transition-opacity cursor-pointer">
+          {/* Logo Container: Increased to w-20 h-20 (80px) - visually much larger */}
+          <div className="relative w-20 h-20 shadow-xl rounded-2xl overflow-hidden bg-blue-600 flex items-center justify-center">
+             {/* If you have a logo.png, uncomment the Image component below */}
+             {/* <Image src="/logo.png" alt="Logo" fill className="object-cover" priority /> */}
+             
+             {/* Fallback Huge Icon */}
+             <Home className="w-12 h-12 text-white" strokeWidth={2} />
           </div>
           
-          <span className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
-            Aether Properties
-          </span>
+          {/* Text: Increased to text-3xl or 4xl */}
+          <div className="flex flex-col">
+            <span className="text-3xl font-extrabold tracking-tight text-slate-900 leading-none">
+              Aether
+            </span>
+            <span className="text-sm font-bold text-blue-600 tracking-widest uppercase mt-1">
+              Properties
+            </span>
+          </div>
         </div>
 
-        {/* Desktop Menu - DISABLED */}
-        <div className="hidden md:flex items-center gap-8 font-medium text-slate-400 text-sm md:text-base cursor-not-allowed select-none">
-          <span className="hover:text-slate-400">Properties</span>
-          <span className="hover:text-slate-400">Dashboard</span>
-          <span className="hover:text-slate-400">How It Works</span>
+        {/* Desktop Menu */}
+        <div className="hidden lg:flex items-center gap-10 font-medium text-slate-500 text-lg">
+          <span className="hover:text-blue-600 cursor-pointer transition-colors">Marketplace</span>
+          <span className="hover:text-blue-600 cursor-pointer transition-colors">Dashboard</span>
+          <span className="hover:text-blue-600 cursor-pointer transition-colors">About</span>
         </div>
 
         {/* Action Button */}
-        <button className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-semibold transition-all shadow-md hover:shadow-lg active:scale-95">
-          <Wallet className="w-5 h-5" />
+        <button className="hidden sm:flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-blue-600/30 active:scale-95">
+          <Wallet className="w-6 h-6" />
           <span>Connect Wallet</span>
         </button>
       </nav>
 
       {/* Main Content */}
-      <main className="flex-grow max-w-7xl mx-auto px-6 pt-20 pb-24 text-center">
+      <main className="flex-grow">
         
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-sm font-semibold mb-8">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-          </span>
-          Investor Preview Live
-        </div>
+        {/* HERO SECTION */}
+        <section className="max-w-7xl mx-auto px-6 pt-24 pb-20 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-sm font-bold mb-8">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-500"></span>
+            </span>
+            Investor Preview Live
+          </div>
 
-        {/* Headlines */}
-        <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tight mb-6 leading-[1.1]">
-          Own Premium Real Estate <br />
-          <span className="text-blue-600">
-            Live The Lifestyle
-          </span>
-        </h1>
+          <h1 className="text-6xl md:text-8xl font-extrabold text-slate-900 tracking-tight mb-8 leading-[1.1]">
+            Own Premium <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+              Real Estate
+            </span>
+          </h1>
 
-        <p className="text-xl text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
-          Fractional ownership meets experiential utility. Invest from <span className="text-slate-900 font-semibold">$100</span>, earn passive income, or stay at properties you own.
-        </p>
+          <p className="text-2xl text-slate-500 max-w-2xl mx-auto mb-12 leading-relaxed font-light">
+            Invest in fractional ownership of luxury vacation homes. <br className="hidden md:block"/>
+            Earn passive income. Stay in what you own.
+          </p>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
-          <button className="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-lg shadow-xl shadow-blue-600/20 transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
-            Explore Properties
-            <ArrowRight className="w-5 h-5" />
-          </button>
-          <button className="w-full sm:w-auto px-8 py-4 bg-white text-slate-700 border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2">
-            <PlayCircle className="w-5 h-5" />
-            How It Works
-          </button>
-        </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-24">
+            <button className="w-full sm:w-auto px-10 py-5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-bold text-xl shadow-2xl shadow-slate-900/20 transition-all hover:-translate-y-1 flex items-center justify-center gap-3">
+              View Properties
+              <ArrowRight className="w-6 h-6" />
+            </button>
+            <button className="w-full sm:w-auto px-10 py-5 bg-white text-slate-700 border-2 border-slate-200 hover:border-slate-300 rounded-2xl font-bold text-xl transition-all flex items-center justify-center gap-3">
+              <PlayCircle className="w-6 h-6" />
+              How It Works
+            </button>
+          </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <StatCard 
-            icon={<Wallet className="w-6 h-6 text-emerald-600" />}
-            value="$6M"
-            label="Total Value Locked"
-            trend="+12% this month"
-            trendColor="bg-emerald-100 text-emerald-700"
-          />
-          <StatCard 
-            icon={<Home className="w-6 h-6 text-blue-600" />}
-            value="3"
-            label="Active Properties"
-            trend="New drop Friday"
-            trendColor="bg-blue-100 text-blue-700"
-          />
-          <StatCard 
-            icon={<TrendingUp className="w-6 h-6 text-indigo-600" />}
-            value="8%"
-            label="Average APY"
-            trend="Stable returns"
-            trendColor="bg-indigo-100 text-indigo-700"
-          />
-          <StatCard 
-            icon={<Users className="w-6 h-6 text-purple-600" />}
-            value="247"
-            label="Active Investors"
-            trend="+24 this week"
-            trendColor="bg-purple-100 text-purple-700"
-          />
-        </div>
+          {/* STATS GRID */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <StatCard icon={<Wallet className="w-8 h-8 text-emerald-600" />} value="$6.2M" label="Value Locked" />
+            <StatCard icon={<Home className="w-8 h-8 text-blue-600" />} value="14" label="Active Properties" />
+            <StatCard icon={<TrendingUp className="w-8 h-8 text-indigo-600" />} value="8.4%" label="Average APY" />
+            <StatCard icon={<Users className="w-8 h-8 text-purple-600" />} value="247" label="Investors" />
+          </div>
+        </section>
+
+        {/* FEATURED PROPERTIES SECTION (New) */}
+        <section className="bg-slate-50 py-24 border-t border-slate-200">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="flex items-center justify-between mb-12">
+              <div>
+                <h2 className="text-3xl font-bold text-slate-900">Featured Assets</h2>
+                <p className="text-slate-500 mt-2">Premium properties currently open for investment.</p>
+              </div>
+              <button className="hidden md:flex text-blue-600 font-bold hover:underline">View all properties →</button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {/* Property Card 1 */}
+              <PropertyCard 
+                title="The Malibu Modern" 
+                location="Malibu, California" 
+                price="$14,500,000" 
+                sharePrice="$50"
+                imageColor="bg-slate-200"
+              />
+              {/* Property Card 2 */}
+              <PropertyCard 
+                title="Aspen Ski Lodge" 
+                location="Aspen, Colorado" 
+                price="$8,200,000" 
+                sharePrice="$50"
+                imageColor="bg-slate-300"
+              />
+              {/* Property Card 3 */}
+              <PropertyCard 
+                title="Miami Penthouse" 
+                location="Miami, Florida" 
+                price="$5,900,000" 
+                sharePrice="$50"
+                imageColor="bg-slate-200"
+              />
+            </div>
+          </div>
+        </section>
+
       </main>
 
-      {/* FOOTER SECTION */}
-      <footer className="bg-slate-50 text-slate-500 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            
-            {/* Brand Column */}
-            <div className="space-y-4">
-              <div className="flex items-center gap-2">
-                <div className="relative w-6 h-6">
-                    {/* Using Image here too for consistency */}
-                    <Image src="/logo.png" alt="logo" fill className="object-contain" />
-                </div>
-                <span className="text-2xl font-bold text-slate-900 tracking-tight">aether</span>
-              </div>
-              <p className="text-sm text-slate-500">
-                Fractional ownership meets experiential utility. Invest in premium real estate worldwide.
-              </p>
-            </div>
-
-            {/* Quick Links - DISABLED */}
-            <div>
-              <h3 className="text-slate-900 font-semibold mb-4">Platform</h3>
-              <ul className="space-y-2 text-sm pointer-events-none opacity-60 select-none">
-                <li><Link href="#" className="hover:text-blue-600 transition">Browse Properties</Link></li>
-                <li><Link href="#" className="hover:text-blue-600 transition">How it Works</Link></li>
-                <li><Link href="#" className="hover:text-blue-600 transition">Pricing</Link></li>
-              </ul>
-            </div>
-
-            {/* Company - DISABLED */}
-            <div>
-              <h3 className="text-slate-900 font-semibold mb-4">Company</h3>
-              <ul className="space-y-2 text-sm pointer-events-none opacity-60 select-none">
-                <li><Link href="#" className="hover:text-blue-600 transition">About Us</Link></li>
-                <li><Link href="#" className="hover:text-blue-600 transition">Contact</Link></li>
-                <li><Link href="#" className="hover:text-blue-600 transition">Careers</Link></li>
-              </ul>
-            </div>
-
-            {/* Legal - DISABLED */}
-            <div>
-              <h3 className="text-slate-900 font-semibold mb-4">Legal</h3>
-              <ul className="space-y-2 text-sm pointer-events-none opacity-60 select-none">
-                <li><Link href="#" className="hover:text-blue-600 transition">Privacy Policy</Link></li>
-                <li><Link href="#" className="hover:text-blue-600 transition">Terms of Service</Link></li>
-                <li><Link href="#" className="hover:text-blue-600 transition">Investment Disclaimer</Link></li>
-              </ul>
-            </div>
-            
-          </div>
-
-          <div className="border-t border-slate-200 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400">
-            <p>&copy; {new Date().getFullYear()} Aether Properties. All rights reserved.</p>
-            <div className="flex space-x-6 mt-4 md:mt-0 pointer-events-none opacity-60">
-              <span className="hover:text-blue-600 transition cursor-not-allowed">Twitter</span>
-              <span className="hover:text-blue-600 transition cursor-not-allowed">LinkedIn</span>
-              <span className="hover:text-blue-600 transition cursor-not-allowed">Instagram</span>
-            </div>
-          </div>
-        </div>
+      {/* Footer */}
+      <footer className="bg-white border-t border-slate-200 py-12 text-center">
+        <p className="text-slate-400">© 2024 Aether Properties. All rights reserved.</p>
       </footer>
     </div>
   );
 }
 
-// Helper Component for Stats
-function StatCard({ icon, value, label, trend, trendColor }: { icon: any, value: string, label: string, trend: string, trendColor: string }) {
+// --- SUBCOMPONENTS ---
+
+function StatCard({ icon, value, label }: { icon: any, value: string, label: string }) {
   return (
-    <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all text-left group cursor-default">
-      <div className="flex items-center justify-between mb-4">
-        <div className="p-3 bg-slate-50 rounded-xl group-hover:bg-blue-50 transition-colors">
-          {icon}
-        </div>
-        <span className={`text-xs font-bold px-2 py-1 rounded-lg ${trendColor}`}>
-          {trend}
+    <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-slate-200/80 transition-all text-left">
+      <div className="mb-4 bg-slate-50 w-16 h-16 rounded-2xl flex items-center justify-center">{icon}</div>
+      <div className="text-4xl font-extrabold text-slate-900 mb-1">{value}</div>
+      <div className="text-slate-500 font-medium text-lg">{label}</div>
+    </div>
+  );
+}
+
+function PropertyCard({ title, location, price, sharePrice, imageColor }: any) {
+  return (
+    <div className="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-lg hover:shadow-xl transition-all group cursor-pointer">
+      {/* Placeholder Image Area */}
+      <div className={`h-64 ${imageColor} relative flex items-center justify-center text-slate-400 group-hover:opacity-90 transition-opacity`}>
+        <Home className="w-16 h-16 opacity-20" />
+        <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-xs font-bold text-emerald-600">
+          OPEN FOR FUNDING
         </span>
       </div>
-      <div className="text-3xl font-bold text-slate-900 mb-1">{value}</div>
-      <div className="text-slate-500 font-medium">{label}</div>
+      
+      <div className="p-6">
+        <h3 className="text-xl font-bold text-slate-900 mb-1">{title}</h3>
+        <div className="flex items-center text-slate-500 text-sm mb-4">
+          <MapPin className="w-4 h-4 mr-1" />
+          {location}
+        </div>
+        
+        <div className="grid grid-cols-3 gap-4 py-4 border-t border-slate-100 mb-4">
+          <div className="text-center">
+            <Bed className="w-5 h-5 mx-auto text-slate-400 mb-1" />
+            <span className="text-xs font-bold text-slate-700">5 Bed</span>
+          </div>
+          <div className="text-center">
+            <Bath className="w-5 h-5 mx-auto text-slate-400 mb-1" />
+            <span className="text-xs font-bold text-slate-700">4 Bath</span>
+          </div>
+          <div className="text-center">
+            <Square className="w-5 h-5 mx-auto text-slate-400 mb-1" />
+            <span className="text-xs font-bold text-slate-700">4,200 sqft</span>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between">
+            <div>
+                <p className="text-xs text-slate-500 font-semibold uppercase">Share Price</p>
+                <p className="text-lg font-bold text-blue-600">{sharePrice}</p>
+            </div>
+            <button className="bg-slate-900 text-white px-5 py-2 rounded-xl font-bold text-sm hover:bg-slate-800 transition-colors">
+                View Details
+            </button>
+        </div>
+      </div>
     </div>
   );
 }
