@@ -170,4 +170,32 @@ export default function Page() {
 
           <div className="border-t border-slate-200 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400">
             <p>&copy; {new Date().getFullYear()} Aether Properties. All rights reserved.</p>
-            <div className="flex space-x-6 mt-4 md:
+            <div className="flex space-x-6 mt-4 md:mt-0 pointer-events-none opacity-60">
+              <span className="hover:text-blue-600 transition cursor-not-allowed">Twitter</span>
+              <span className="hover:text-blue-600 transition cursor-not-allowed">LinkedIn</span>
+              <span className="hover:text-blue-600 transition cursor-not-allowed">Instagram</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+// Helper Component for Stats
+function StatCard({ icon, value, label, trend, trendColor }: { icon: any, value: string, label: string, trend: string, trendColor: string }) {
+  return (
+    <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all text-left group cursor-default">
+      <div className="flex items-center justify-between mb-4">
+        <div className="p-3 bg-slate-50 rounded-xl group-hover:bg-blue-50 transition-colors">
+          {icon}
+        </div>
+        <span className={`text-xs font-bold px-2 py-1 rounded-lg ${trendColor}`}>
+          {trend}
+        </span>
+      </div>
+      <div className="text-3xl font-bold text-slate-900 mb-1">{value}</div>
+      <div className="text-slate-500 font-medium">{label}</div>
+    </div>
+  );
+}
