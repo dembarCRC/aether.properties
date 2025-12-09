@@ -1061,14 +1061,9 @@ export default function Page() {
             </div>
           </div>
         </section>
+      </main>
 
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// --- SUBCOMPONENTS ---
+      {/* SUBCOMPONENTS (Footer) */}
       <footer className="bg-slate-900 text-white py-16">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
