@@ -1122,6 +1122,7 @@ export default function Page() {
 
       {/* Modals */}
       {showLoginModal && <LoginModal />}
+      {showDisclaimer && <DisclaimerModal />}
     </div>
   );
 }
