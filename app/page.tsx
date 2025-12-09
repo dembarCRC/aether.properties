@@ -1,4 +1,3 @@
-cat <<'EOF' > app/page.tsx
 'use client';
 import React, { useState } from 'react';
 import { Home, TrendingUp, Calendar, Users, Menu, X, ChevronRight, MapPin, Bed, Bath, DollarSign, Percent, Lock, Unlock } from 'lucide-react';
@@ -68,7 +67,7 @@ const mockUser = {
 
 export default function AetherProperties() {
   const [page, setPage] = useState('home');
-  const [selectedProperty, setSelectedProperty] = useState<any>(null);
+  const [selectedProperty, setSelectedProperty] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [demoMode, setDemoMode] = useState(true);
 
@@ -536,4 +535,3 @@ export default function AetherProperties() {
     </div>
   );
 }
-EOF
