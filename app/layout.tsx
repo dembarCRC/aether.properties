@@ -1,19 +1,33 @@
-import type { Metadata } from 'next'
-import './globals.css'
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer"; // <--- Import the Footer
+
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Aether Properties | Fractional Real Estate Investment',
-  description: 'Own premium real estate, earn passive income, and stay at properties you invest in.',
-}
+  title: "Aether Properties",
+  description: "Modern Real Estate Solutions",
+};
 
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode
-}) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
-      <body className="bg-black text-white">{children}</body>
+      <body className={`${inter.className} min-h-screen flex flex-col`}>
+        <Navbar />
+        
+        {/* Main content grows to fill space */}
+        <main className="flex-grow">
+          {children}
+        </main>
+        
+        <Footer /> {/* <--- Add Footer at the bottom */}
+      </body>
     </html>
-  )
+  );
 }
