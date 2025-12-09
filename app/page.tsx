@@ -1,3 +1,5 @@
+cat <<EOF > app/page.tsx
+'use client';
 import React, { useState } from 'react';
 import { Home, TrendingUp, Calendar, Users, Menu, X, ChevronRight, MapPin, Bed, Bath, DollarSign, Percent, Lock, Unlock } from 'lucide-react';
 
@@ -137,7 +139,7 @@ export default function AetherProperties() {
             Own Premium Real Estate<br />Live The Lifestyle
           </h1>
           <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto">
-            Fractional ownership meets experiential utility. Invest from $100, earn passive income, or stay at properties you own.
+            Fractional ownership meets experiential utility. Invest from \$100, earn passive income, or stay at properties you own.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button onClick={() => setPage('properties')} className="bg-gradient-to-r from-purple-500 to-blue-600 px-8 py-4 rounded-lg text-white text-lg font-semibold hover:shadow-xl hover:shadow-purple-500/50 transition">
@@ -151,7 +153,7 @@ export default function AetherProperties() {
 
         <div className="max-w-6xl mx-auto mt-20 grid grid-cols-1 md:grid-cols-4 gap-8">
           {[
-            { label: 'Total Value', value: '$6M', icon: DollarSign },
+            { label: 'Total Value', value: '\$6M', icon: DollarSign },
             { label: 'Properties', value: '3', icon: Home },
             { label: 'Avg APY', value: '8%', icon: TrendingUp },
             { label: 'Investors', value: '247', icon: Users }
@@ -170,7 +172,7 @@ export default function AetherProperties() {
           <h2 className="text-4xl font-bold text-center mb-16 text-white">Why Aether Properties?</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { title: 'Fractional Ownership', desc: 'Start investing from just $100. Own premium properties without millions.', icon: '💰' },
+              { title: 'Fractional Ownership', desc: 'Start investing from just \$100. Own premium properties without millions.', icon: '💰' },
               { title: 'Dual Utility', desc: 'Earn passive income OR redeem tokens for stays. You choose.', icon: '🏖️' },
               { title: 'Instant Liquidity', desc: 'Trade tokens 24/7. Exit in minutes, not months.', icon: '⚡' },
               { title: 'Global Portfolio', desc: 'Build a diversified portfolio across continents.', icon: '🌍' },
@@ -223,7 +225,7 @@ export default function AetherProperties() {
                   </div>
                   <div className="flex items-center text-gray-400">
                     <DollarSign className="w-4 h-4 mr-1" />
-                    <span>${(property.valuation / 1000000).toFixed(1)}M</span>
+                    <span>\${(property.valuation / 1000000).toFixed(1)}M</span>
                   </div>
                 </div>
 
@@ -233,7 +235,7 @@ export default function AetherProperties() {
                     <span>{((property.tokensSold / property.tokens) * 100).toFixed(0)}%</span>
                   </div>
                   <div className="w-full bg-gray-700 rounded-full h-2">
-                    <div className="bg-gradient-to-r from-purple-500 to-blue-600 h-2 rounded-full" style={{ width: `${(property.tokensSold / property.tokens) * 100}%` }}></div>
+                    <div className="bg-gradient-to-r from-purple-500 to-blue-600 h-2 rounded-full" style={{ width: \`\${(property.tokensSold / property.tokens) * 100}%\` }}></div>
                   </div>
                 </div>
 
@@ -281,7 +283,7 @@ export default function AetherProperties() {
               <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="bg-purple-500/10 border border-purple-500/30 rounded-lg p-4">
                   <div className="text-gray-400 text-sm mb-1">Property Value</div>
-                  <div className="text-2xl font-bold text-white">${(selectedProperty.valuation / 1000000).toFixed(1)}M</div>
+                  <div className="text-2xl font-bold text-white">\${(selectedProperty.valuation / 1000000).toFixed(1)}M</div>
                 </div>
                 <div className="bg-purple-500/10 border border-purple-500/30 rounded-lg p-4">
                   <div className="text-gray-400 text-sm mb-1">Expected APY</div>
@@ -289,7 +291,7 @@ export default function AetherProperties() {
                 </div>
                 <div className="bg-purple-500/10 border border-purple-500/30 rounded-lg p-4">
                   <div className="text-gray-400 text-sm mb-1">Token Price</div>
-                  <div className="text-2xl font-bold text-white">${selectedProperty.price}</div>
+                  <div className="text-2xl font-bold text-white">\${selectedProperty.price}</div>
                 </div>
                 <div className="bg-purple-500/10 border border-purple-500/30 rounded-lg p-4">
                   <div className="text-gray-400 text-sm mb-1">Occupancy</div>
@@ -312,13 +314,13 @@ export default function AetherProperties() {
 
               <div className="bg-gradient-to-br from-purple-500/10 to-blue-500/10 border border-purple-500/30 rounded-xl p-6">
                 <div className="flex gap-2 mb-4">
-                  <button onClick={() => setAction('buy')} className={`flex-1 py-2 rounded-lg font-semibold transition ${action === 'buy' ? 'bg-purple-500 text-white' : 'bg-gray-800 text-gray-400'}`}>
+                  <button onClick={() => setAction('buy')} className={\`flex-1 py-2 rounded-lg font-semibold transition \${action === 'buy' ? 'bg-purple-500 text-white' : 'bg-gray-800 text-gray-400'}\`}>
                     Buy Tokens
                   </button>
-                  <button onClick={() => setAction('stake')} className={`flex-1 py-2 rounded-lg font-semibold transition ${action === 'stake' ? 'bg-purple-500 text-white' : 'bg-gray-800 text-gray-400'}`}>
+                  <button onClick={() => setAction('stake')} className={\`flex-1 py-2 rounded-lg font-semibold transition \${action === 'stake' ? 'bg-purple-500 text-white' : 'bg-gray-800 text-gray-400'}\`}>
                     Stake
                   </button>
-                  <button onClick={() => setAction('redeem')} className={`flex-1 py-2 rounded-lg font-semibold transition ${action === 'redeem' ? 'bg-purple-500 text-white' : 'bg-gray-800 text-gray-400'}`}>
+                  <button onClick={() => setAction('redeem')} className={\`flex-1 py-2 rounded-lg font-semibold transition \${action === 'redeem' ? 'bg-purple-500 text-white' : 'bg-gray-800 text-gray-400'}\`}>
                     Redeem Stay
                   </button>
                 </div>
@@ -342,7 +344,7 @@ export default function AetherProperties() {
                     <label className="block text-gray-400 mb-2 text-sm">Tokens to Stake</label>
                     <input type="number" value={amount} onChange={(e) => setAmount(Number(e.target.value))} className="w-full bg-black/50 border border-purple-500/30 rounded-lg px-4 py-3 text-white mb-4" />
                     <div className="text-sm text-gray-400 mb-4">
-                      Estimated earnings: <span className="text-green-400 font-semibold">${(amount * selectedProperty.apy / 100).toFixed(2)}/year</span>
+                      Estimated earnings: <span className="text-green-400 font-semibold">\${(amount * selectedProperty.apy / 100).toFixed(2)}/year</span>
                     </div>
                     <button className="w-full bg-gradient-to-r from-purple-500 to-blue-600 py-3 rounded-lg text-white font-semibold hover:shadow-lg hover:shadow-purple-500/50 transition">
                       Stake Tokens (Demo)
@@ -356,7 +358,7 @@ export default function AetherProperties() {
                     <label className="block text-gray-400 mb-2 text-sm">Number of Nights</label>
                     <input type="number" defaultValue={7} className="w-full bg-black/50 border border-purple-500/30 rounded-lg px-4 py-3 text-white mb-4" />
                     <div className="text-sm text-gray-400 mb-4">
-                      Cost: <span className="text-white font-semibold">5,000 tokens</span> (~$5,000)
+                      Cost: <span className="text-white font-semibold">5,000 tokens</span> (~\$5,000)
                     </div>
                     <button className="w-full bg-gradient-to-r from-purple-500 to-blue-600 py-3 rounded-lg text-white font-semibold hover:shadow-lg hover:shadow-purple-500/50 transition">
                       Book Stay (Demo)
@@ -380,7 +382,7 @@ export default function AetherProperties() {
           <div className="bg-gradient-to-br from-purple-500/10 to-blue-500/10 border border-purple-500/30 rounded-xl p-6">
             <div className="text-gray-400 text-sm mb-2">Total Tokens</div>
             <div className="text-3xl font-bold text-white mb-1">{mockUser.tokens.toLocaleString()}</div>
-            <div className="text-sm text-green-400">≈ ${mockUser.tokens.toLocaleString()}</div>
+            <div className="text-sm text-green-400">≈ \${mockUser.tokens.toLocaleString()}</div>
           </div>
           <div className="bg-gradient-to-br from-purple-500/10 to-blue-500/10 border border-purple-500/30 rounded-xl p-6">
             <div className="text-gray-400 text-sm mb-2 flex items-center">
@@ -400,7 +402,7 @@ export default function AetherProperties() {
           </div>
           <div className="bg-gradient-to-br from-green-500/10 to-emerald-500/10 border border-green-500/30 rounded-xl p-6">
             <div className="text-gray-400 text-sm mb-2">Total Earnings</div>
-            <div className="text-3xl font-bold text-green-400 mb-1">${mockUser.earnings}</div>
+            <div className="text-3xl font-bold text-green-400 mb-1">\${mockUser.earnings}</div>
             <div className="text-sm text-gray-400">All time</div>
           </div>
         </div>
@@ -420,7 +422,7 @@ export default function AetherProperties() {
                   </div>
                   <div className="flex justify-between text-sm mt-1">
                     <span className="text-gray-400">Value:</span>
-                    <span className="text-white font-semibold">${i === 0 ? '3,000' : '2,000'}</span>
+                    <span className="text-white font-semibold">\${i === 0 ? '3,000' : '2,000'}</span>
                   </div>
                 </div>
               </div>
@@ -437,7 +439,7 @@ export default function AetherProperties() {
                 <div className="text-sm text-gray-400">1,500 tokens staked</div>
               </div>
               <div className="text-right">
-                <div className="text-green-400 font-semibold">$120/year</div>
+                <div className="text-green-400 font-semibold">\${120}/year</div>
                 <div className="text-sm text-gray-400">8% APY</div>
               </div>
             </div>
@@ -447,7 +449,7 @@ export default function AetherProperties() {
                 <div className="text-sm text-gray-400">1,500 tokens staked</div>
               </div>
               <div className="text-right">
-                <div className="text-green-400 font-semibold">$105/year</div>
+                <div className="text-green-400 font-semibold">\${105}/year</div>
                 <div className="text-sm text-gray-400">7% APY</div>
               </div>
             </div>
@@ -468,7 +470,7 @@ export default function AetherProperties() {
             { 
               num: '01', 
               title: 'Buy Tokens', 
-              desc: 'Purchase fractional ownership tokens starting from just $100. Each token represents a share of the property.',
+              desc: 'Purchase fractional ownership tokens starting from just \$100. Each token represents a share of the property.',
               icon: '💰'
             },
             { 
@@ -534,3 +536,4 @@ export default function AetherProperties() {
     </div>
   );
 }
+EOF
