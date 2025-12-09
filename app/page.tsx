@@ -5,7 +5,7 @@ import { Home, TrendingUp, Users, Wallet, ArrowRight, PlayCircle, MapPin, Bed, B
 import Image from 'next/image';
 import Link from 'next/link';
 
-// --- DATA: Moved here so we can access it in both List and Details view ---
+// --- DATA ---
 const PROPERTIES = [
   {
     id: 1,
@@ -13,7 +13,6 @@ const PROPERTIES = [
     location: "Malibu, California",
     price: "$14,500,000",
     sharePrice: "$50",
-    // FIX: Replaced broken image with a working Unsplash URL
     imageSrc: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
     beds: 5,
     baths: 4,
@@ -44,14 +43,12 @@ const PROPERTIES = [
 ];
 
 export default function Page() {
-  // STATE: This handles the view switching (List vs Details)
   const [selectedProperty, setSelectedProperty] = useState<any>(null);
 
-  // --- DETAILS VIEW (Rendered when a property is clicked) ---
+  // --- DETAILS VIEW ---
   if (selectedProperty) {
     return (
       <div className="min-h-screen bg-white text-slate-900 font-sans">
-        {/* Navigation for Details Page */}
         <nav className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-white sticky top-0 z-50">
           <button 
             onClick={() => setSelectedProperty(null)}
@@ -61,12 +58,11 @@ export default function Page() {
             Back to Marketplace
           </button>
           <span className="font-bold text-lg">{selectedProperty.title}</span>
-          <div className="w-20"></div> {/* Spacer for centering */}
+          <div className="w-20"></div>
         </nav>
 
         <main className="max-w-7xl mx-auto px-6 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Left: Image */}
             <div className="relative h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl">
                <img 
                  src={selectedProperty.imageSrc} 
@@ -75,7 +71,6 @@ export default function Page() {
                />
             </div>
             
-            {/* Right: Info */}
             <div className="flex flex-col justify-center">
               <div className="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-bold mb-4 w-fit">
                 OPEN FOR FUNDING
@@ -132,8 +127,7 @@ export default function Page() {
         
         {/* LOGO SECTION */}
         <Link href="/" className="flex items-center gap-4 hover:opacity-90 transition-opacity">
-          
-          {/* FIX: Logo Container made 3x bigger (was w-24 h-24, now w-72 h-72) */}
+          {/* Logo Container (3x bigger: w-72 h-72) */}
           <div className="relative w-72 h-72">
             <Image 
               src="/logo.png" 
@@ -143,15 +137,7 @@ export default function Page() {
               priority
             />
           </div>
-          
-          <div className="flex flex-col justify-center">
-            <span className="text-3xl font-extrabold tracking-tight text-slate-900 leading-none">
-              Aether
-            </span>
-            <span className="text-xs font-bold text-blue-600 tracking-[0.2em] uppercase mt-1">
-              Properties
-            </span>
-          </div>
+          {/* FIX 1: Redundant text removed */}
         </Link>
 
         {/* Desktop Menu */}
@@ -168,7 +154,6 @@ export default function Page() {
         </button>
       </nav>
 
-      {/* Main Content */}
       <main className="flex-grow">
         
         {/* HERO SECTION */}
@@ -227,7 +212,6 @@ export default function Page() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {/* Loop through data instead of hardcoding, but keep design exactly the same */}
               {PROPERTIES.map((property) => (
                 <PropertyCard 
                   key={property.id}
@@ -243,7 +227,8 @@ export default function Page() {
 
       {/* Footer */}
       <footer className="bg-white border-t border-slate-200 py-12 text-center">
-        <p className="text-slate-400">© 2024 Aether Properties. All rights reserved.</p>
+        {/* FIX 2: Updated year to 2025 */}
+        <p className="text-slate-400">© 2025 Aether Properties. All rights reserved.</p>
       </footer>
     </div>
   );
@@ -263,11 +248,8 @@ function StatCard({ icon, value, label }: { icon: any, value: string, label: str
 
 function PropertyCard({ data, onClick }: any) {
   return (
-    // FIX: Using div with onClick instead of Link to prevent 404
     <div onClick={onClick} className="block group cursor-pointer">
       <div className="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
-        
-        {/* Real Image Area */}
         <div className="relative h-64 w-full overflow-hidden bg-slate-200">
           <img 
             src={data.imageSrc} 
