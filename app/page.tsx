@@ -51,12 +51,378 @@ const PROPERTIES = [
   }
 ];
 
+// Mock user data
+const MOCK_USER = {
+  name: "Alex Chen",
+  email: "alex@example.com",
+  totalTokens: 8500,
+  totalValue: 8500,
+  totalEarnings: 520,
+  holdings: [
+    {
+      propertyId: 1,
+      propertyName: "Villa Azure",
+      location: "Canggu, Bali",
+      tokens: 3500,
+      staked: 2000,
+      floating: 500,
+      available: 1000,
+      apy: 8,
+      earnings: 160
+    },
+    {
+      propertyId: 2,
+      propertyName: "Casa Luz",
+      location: "Lisbon, Portugal",
+      tokens: 3000,
+      staked: 2500,
+      floating: 0,
+      available: 500,
+      apy: 7,
+      earnings: 175
+    },
+    {
+      propertyId: 3,
+      propertyName: "Hacienda Sol",
+      location: "Tulum, Mexico",
+      tokens: 2000,
+      staked: 0,
+      floating: 1000,
+      available: 1000,
+      apy: 9,
+      earnings: 0
+    }
+  ],
+  floatingEquity: [
+    {
+      propertyId: 3,
+      propertyName: "Hacienda Sol",
+      tokens: 1000,
+      type: 'pool' as const,
+      depositDate: '2025-11-15',
+      currentValue: 1050,
+      earnings: 50
+    }
+  ],
+  upcomingStays: [
+    {
+      propertyId: 1,
+      propertyName: "Villa Azure",
+      checkIn: "2026-02-15",
+      checkOut: "2026-02-22",
+      nights: 7,
+      nftId: "#12345"
+    }
+  ]
+};
+
 export default function Page() {
   const [selectedProperty, setSelectedProperty] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<'buy' | 'stake' | 'redeem' | 'floating'>('buy');
   const [floatingMode, setFloatingMode] = useState<'resale' | 'pool'>('resale');
   const [showDisclaimer, setShowDisclaimer] = useState(false);
-  const [currentPage, setCurrentPage] = useState<'home' | 'developers'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'developers' | 'dashboard'>('home');
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
+
+  // --- LOGIN MODAL ---
+  const LoginModal = () => (
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl">
+        <div className="text-center mb-8">
+          <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl mx-auto mb-4 flex items-center justify-center">
+            <Wallet className="w-8 h-8 text-white" />
+          </div>
+          <h3 className="text-3xl font-bold text-slate-900 mb-2">Welcome to Aether</h3>
+          <p className="text-slate-600">Demo account - Click to explore the platform</p>
+        </div>
+
+        <div className="space-y-4 mb-6">
+          <button 
+            onClick={() => {
+              setIsLoggedIn(true);
+              setShowLoginModal(false);
+              setCurrentPage('dashboard');
+            }}
+            className="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-bold hover:shadow-lg transition-all flex items-center justify-center gap-3"
+          >
+            <Wallet className="w-5 h-5" />
+            Connect Demo Wallet
+          </button>
+          
+          <div className="text-center text-sm text-slate-500">
+            Demo user: <strong>Alex Chen</strong><br />
+            8,500 tokens across 3 properties
+          </div>
+        </div>
+
+        <button 
+          onClick={() => setShowLoginModal(false)}
+          className="w-full py-3 text-slate-600 hover:text-slate-900 font-medium transition-colors"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
+
+  // --- DASHBOARD PAGE ---
+  if (currentPage === 'dashboard' && isLoggedIn) {
+    return (
+      <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
+        <nav className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-white sticky top-0 z-50">
+          <button 
+            onClick={() => setCurrentPage('home')}
+            className="flex items-center gap-2 text-slate-600 hover:text-blue-600 font-bold transition-colors"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            Back to Home
+          </button>
+          <span className="font-bold text-lg">My Dashboard</span>
+          <div className="flex items-center gap-3">
+            <div className="text-right">
+              <div className="text-sm text-slate-500">Logged in as</div>
+              <div className="font-bold">{MOCK_USER.name}</div>
+            </div>
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold">
+              AC
+            </div>
+          </div>
+        </nav>
+
+        <main className="max-w-7xl mx-auto px-6 py-12">
+          {/* Portfolio Overview */}
+          <div className="mb-12">
+            <h1 className="text-4xl font-bold text-slate-900 mb-8">Portfolio Overview</h1>
+            
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div className="text-slate-500 text-sm mb-1">Total Tokens</div>
+                <div className="text-3xl font-bold text-slate-900 mb-1">{MOCK_USER.totalTokens.toLocaleString()}</div>
+                <div className="text-sm text-emerald-600">≈ ${MOCK_USER.totalValue.toLocaleString()}</div>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div className="text-slate-500 text-sm mb-1 flex items-center gap-1">
+                  <TrendingUp className="w-4 h-4" />
+                  Total Earnings
+                </div>
+                <div className="text-3xl font-bold text-emerald-600 mb-1">${MOCK_USER.totalEarnings}</div>
+                <div className="text-sm text-slate-500">All time</div>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div className="text-slate-500 text-sm mb-1">Properties</div>
+                <div className="text-3xl font-bold text-slate-900 mb-1">{MOCK_USER.holdings.length}</div>
+                <div className="text-sm text-slate-500">Active investments</div>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div className="text-slate-500 text-sm mb-1">Upcoming Stays</div>
+                <div className="text-3xl font-bold text-blue-600 mb-1">{MOCK_USER.upcomingStays.length}</div>
+                <div className="text-sm text-slate-500">Booked</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Property Holdings */}
+          <div className="mb-12">
+            <h2 className="text-2xl font-bold text-slate-900 mb-6">My Properties</h2>
+            <div className="space-y-4">
+              {MOCK_USER.holdings.map((holding) => (
+                <div key={holding.propertyId} className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-start justify-between mb-6">
+                    <div>
+                      <h3 className="text-xl font-bold text-slate-900 mb-1">{holding.propertyName}</h3>
+                      <div className="flex items-center text-slate-500 text-sm">
+                        <MapPin className="w-4 h-4 mr-1" />
+                        {holding.location}
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-slate-500 text-sm">Total Holdings</div>
+                      <div className="text-2xl font-bold text-slate-900">{holding.tokens.toLocaleString()}</div>
+                      <div className="text-sm text-slate-500">tokens</div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div className="bg-slate-50 rounded-xl p-4">
+                      <div className="flex items-center gap-2 text-slate-500 text-xs mb-2">
+                        <TrendingUp className="w-4 h-4" />
+                        Staked
+                      </div>
+                      <div className="text-lg font-bold text-slate-900">{holding.staked.toLocaleString()}</div>
+                      <div className="text-xs text-emerald-600 mt-1">{holding.apy}% APY</div>
+                    </div>
+
+                    <div className="bg-slate-50 rounded-xl p-4">
+                      <div className="flex items-center gap-2 text-slate-500 text-xs mb-2">
+                        <Zap className="w-4 h-4" />
+                        Floating
+                      </div>
+                      <div className="text-lg font-bold text-slate-900">{holding.floating.toLocaleString()}</div>
+                      <div className="text-xs text-purple-600 mt-1">
+                        {holding.floating > 0 ? 'In pool' : 'None'}
+                      </div>
+                    </div>
+
+                    <div className="bg-slate-50 rounded-xl p-4">
+                      <div className="flex items-center gap-2 text-slate-500 text-xs mb-2">
+                        <Wallet className="w-4 h-4" />
+                        Available
+                      </div>
+                      <div className="text-lg font-bold text-slate-900">{holding.available.toLocaleString()}</div>
+                      <div className="text-xs text-slate-500 mt-1">Ready to use</div>
+                    </div>
+
+                    <div className="bg-emerald-50 rounded-xl p-4">
+                      <div className="text-emerald-700 text-xs mb-2">Earnings</div>
+                      <div className="text-lg font-bold text-emerald-600">${holding.earnings}</div>
+                      <div className="text-xs text-emerald-600 mt-1">This period</div>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3">
+                    <button 
+                      onClick={() => {
+                        setSelectedProperty(PROPERTIES.find(p => p.id === holding.propertyId));
+                        setActiveTab('stake');
+                      }}
+                      className="flex-1 py-3 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition-colors"
+                    >
+                      Stake More
+                    </button>
+                    <button 
+                      onClick={() => {
+                        setSelectedProperty(PROPERTIES.find(p => p.id === holding.propertyId));
+                        setActiveTab('redeem');
+                      }}
+                      className="flex-1 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors"
+                    >
+                      Book Stay
+                    </button>
+                    <button 
+                      onClick={() => {
+                        setSelectedProperty(PROPERTIES.find(p => p.id === holding.propertyId));
+                        setActiveTab('floating');
+                      }}
+                      className="flex-1 py-3 bg-purple-600 text-white rounded-xl font-bold hover:bg-purple-700 transition-colors"
+                    >
+                      Manage Floating
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Floating Equity Summary */}
+          {MOCK_USER.floatingEquity.length > 0 && (
+            <div className="mb-12">
+              <h2 className="text-2xl font-bold text-slate-900 mb-6">Floating Equity Positions</h2>
+              <div className="space-y-4">
+                {MOCK_USER.floatingEquity.map((position, idx) => (
+                  <div key={idx} className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-2xl p-6 border border-purple-200">
+                    <div className="flex items-start justify-between mb-4">
+                      <div>
+                        <div className="inline-block px-3 py-1 bg-purple-600 text-white text-xs font-bold rounded-full mb-2">
+                          {position.type === 'pool' ? '🏊 POOLED' : '💰 FOR SALE'}
+                        </div>
+                        <h3 className="text-lg font-bold text-slate-900">{position.propertyName}</h3>
+                        <div className="text-sm text-slate-600">Deposited {new Date(position.depositDate).toLocaleDateString()}</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm text-slate-600">Position Value</div>
+                        <div className="text-2xl font-bold text-slate-900">{position.tokens.toLocaleString()}</div>
+                        <div className="text-sm text-slate-600">tokens</div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="bg-white rounded-xl p-4">
+                        <div className="text-slate-500 text-xs mb-1">Initial Value</div>
+                        <div className="text-lg font-bold text-slate-900">${position.tokens.toLocaleString()}</div>
+                      </div>
+                      <div className="bg-white rounded-xl p-4">
+                        <div className="text-slate-500 text-xs mb-1">Current Value</div>
+                        <div className="text-lg font-bold text-emerald-600">${position.currentValue.toLocaleString()}</div>
+                      </div>
+                      <div className="bg-white rounded-xl p-4">
+                        <div className="text-slate-500 text-xs mb-1">Earnings</div>
+                        <div className="text-lg font-bold text-emerald-600">+${position.earnings}</div>
+                      </div>
+                    </div>
+
+                    <button className="w-full mt-4 py-3 bg-purple-600 text-white rounded-xl font-bold hover:bg-purple-700 transition-colors">
+                      Withdraw from Pool
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Upcoming Stays */}
+          {MOCK_USER.upcomingStays.length > 0 && (
+            <div className="mb-12">
+              <h2 className="text-2xl font-bold text-slate-900 mb-6">Upcoming Stays</h2>
+              <div className="space-y-4">
+                {MOCK_USER.upcomingStays.map((stay, idx) => (
+                  <div key={idx} className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-200">
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <div className="inline-block px-3 py-1 bg-blue-600 text-white text-xs font-bold rounded-full mb-2">
+                          CONFIRMED
+                        </div>
+                        <h3 className="text-xl font-bold text-slate-900 mb-2">{stay.propertyName}</h3>
+                        <div className="flex items-center gap-6 text-sm text-slate-600">
+                          <div>
+                            <span className="text-slate-500">Check-in:</span> <strong>{new Date(stay.checkIn).toLocaleDateString()}</strong>
+                          </div>
+                          <div>
+                            <span className="text-slate-500">Check-out:</span> <strong>{new Date(stay.checkOut).toLocaleDateString()}</strong>
+                          </div>
+                          <div>
+                            <span className="text-slate-500">Nights:</span> <strong>{stay.nights}</strong>
+                          </div>
+                        </div>
+                        <div className="mt-3 text-xs text-slate-500">
+                          Stay NFT: <span className="font-mono font-bold text-blue-600">{stay.nftId}</span>
+                        </div>
+                      </div>
+                      <button className="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors">
+                        View Details
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Quick Actions */}
+          <div className="bg-white rounded-2xl p-8 border border-slate-200">
+            <h2 className="text-xl font-bold text-slate-900 mb-6">Quick Actions</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <button 
+                onClick={() => setCurrentPage('home')}
+                className="py-4 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-colors"
+              >
+                Browse More Properties
+              </button>
+              <button className="py-4 border-2 border-slate-200 text-slate-700 rounded-xl font-bold hover:border-slate-300 transition-colors">
+                Transaction History
+              </button>
+              <button className="py-4 border-2 border-slate-200 text-slate-700 rounded-xl font-bold hover:border-slate-300 transition-colors">
+                Account Settings
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   // --- DISCLAIMER MODAL ---
   const DisclaimerModal = () => (
@@ -502,12 +868,32 @@ export default function Page() {
           <Link href="#" className="hover:text-blue-600 transition-colors">Marketplace</Link>
           <button onClick={() => setCurrentPage('developers')} className="hover:text-blue-600 transition-colors">For Developers</button>
           <Link href="#" className="hover:text-blue-600 transition-colors">About</Link>
+          {isLoggedIn && (
+            <button onClick={() => setCurrentPage('dashboard')} className="hover:text-blue-600 transition-colors font-bold text-blue-600">
+              Dashboard
+            </button>
+          )}
         </div>
 
-        <button className="hidden sm:flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-blue-600/30 active:scale-95">
-          <Wallet className="w-5 h-5" />
-          <span>Connect Wallet</span>
-        </button>
+        {!isLoggedIn ? (
+          <button 
+            onClick={() => setShowLoginModal(true)}
+            className="hidden sm:flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-blue-600/30 active:scale-95"
+          >
+            <Wallet className="w-5 h-5" />
+            <span>Connect Wallet</span>
+          </button>
+        ) : (
+          <button 
+            onClick={() => setCurrentPage('dashboard')}
+            className="hidden sm:flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-8 py-3 rounded-xl font-bold text-lg transition-all shadow-lg active:scale-95"
+          >
+            <div className="w-6 h-6 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center text-xs font-bold">
+              AC
+            </div>
+            <span>Dashboard</span>
+          </button>
+        )}
       </nav>
 
       <main className="flex-grow">
@@ -676,9 +1062,13 @@ export default function Page() {
           </div>
         </section>
 
-      </main>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-      {/* Footer */}
+// --- SUBCOMPONENTS ---
       <footer className="bg-slate-900 text-white py-16">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
@@ -729,6 +1119,9 @@ export default function Page() {
           </div>
         </div>
       </footer>
+
+      {/* Modals */}
+      {showLoginModal && <LoginModal />}
     </div>
   );
 }
