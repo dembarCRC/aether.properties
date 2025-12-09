@@ -7,41 +7,43 @@ export default function Page() {
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-100 flex flex-col">
       
-      {/* Navigation Bar - Taller & Huge Logo */}
-      <nav className="flex items-center justify-between px-6 py-8 border-b border-slate-100 bg-white/95 backdrop-blur-md sticky top-0 z-50">
+      {/* Navigation Bar - Taller container for the huge logo */}
+      <nav className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-white/95 backdrop-blur-md sticky top-0 z-50">
         
-        {/* LOGO SECTION - SCALED UP 4X */}
-        <div className="flex items-center gap-4 hover:opacity-80 transition-opacity cursor-pointer">
-          {/* Logo Container: Increased to w-20 h-20 (80px) - visually much larger */}
-          <div className="relative w-20 h-20 shadow-xl rounded-2xl overflow-hidden bg-blue-600 flex items-center justify-center">
-             {/* If you have a logo.png, uncomment the Image component below */}
-             {/* <Image src="/logo.png" alt="Logo" fill className="object-cover" priority /> */}
-             
-             {/* Fallback Huge Icon */}
-             <Home className="w-12 h-12 text-white" strokeWidth={2} />
+        {/* LOGO SECTION - LOCAL FILE & SCALED UP */}
+        <Link href="/" className="flex items-center gap-4 hover:opacity-90 transition-opacity">
+          
+          {/* Logo Container: ~96px (approx 4x standard 24px icon) */}
+          <div className="relative w-24 h-24">
+            <Image 
+              src="/logo.png" 
+              alt="Aether Properties" 
+              fill
+              className="object-contain"
+              priority
+            />
           </div>
           
-          {/* Text: Increased to text-3xl or 4xl */}
-          <div className="flex flex-col">
+          <div className="flex flex-col justify-center">
             <span className="text-3xl font-extrabold tracking-tight text-slate-900 leading-none">
               Aether
             </span>
-            <span className="text-sm font-bold text-blue-600 tracking-widest uppercase mt-1">
+            <span className="text-xs font-bold text-blue-600 tracking-[0.2em] uppercase mt-1">
               Properties
             </span>
           </div>
-        </div>
+        </Link>
 
         {/* Desktop Menu */}
         <div className="hidden lg:flex items-center gap-10 font-medium text-slate-500 text-lg">
-          <span className="hover:text-blue-600 cursor-pointer transition-colors">Marketplace</span>
-          <span className="hover:text-blue-600 cursor-pointer transition-colors">Dashboard</span>
-          <span className="hover:text-blue-600 cursor-pointer transition-colors">About</span>
+          <Link href="/marketplace" className="hover:text-blue-600 transition-colors">Marketplace</Link>
+          <Link href="/dashboard" className="hover:text-blue-600 transition-colors">Dashboard</Link>
+          <Link href="/about" className="hover:text-blue-600 transition-colors">About</Link>
         </div>
 
         {/* Action Button */}
-        <button className="hidden sm:flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-blue-600/30 active:scale-95">
-          <Wallet className="w-6 h-6" />
+        <button className="hidden sm:flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-blue-600/30 active:scale-95">
+          <Wallet className="w-5 h-5" />
           <span>Connect Wallet</span>
         </button>
       </nav>
@@ -50,7 +52,7 @@ export default function Page() {
       <main className="flex-grow">
         
         {/* HERO SECTION */}
-        <section className="max-w-7xl mx-auto px-6 pt-24 pb-20 text-center">
+        <section className="max-w-7xl mx-auto px-6 pt-20 pb-20 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-sm font-bold mb-8">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
@@ -72,10 +74,10 @@ export default function Page() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-24">
-            <button className="w-full sm:w-auto px-10 py-5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-bold text-xl shadow-2xl shadow-slate-900/20 transition-all hover:-translate-y-1 flex items-center justify-center gap-3">
+            <Link href="/marketplace" className="w-full sm:w-auto px-10 py-5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-bold text-xl shadow-2xl shadow-slate-900/20 transition-all hover:-translate-y-1 flex items-center justify-center gap-3">
               View Properties
               <ArrowRight className="w-6 h-6" />
-            </button>
+            </Link>
             <button className="w-full sm:w-auto px-10 py-5 bg-white text-slate-700 border-2 border-slate-200 hover:border-slate-300 rounded-2xl font-bold text-xl transition-all flex items-center justify-center gap-3">
               <PlayCircle className="w-6 h-6" />
               How It Works
@@ -91,7 +93,7 @@ export default function Page() {
           </div>
         </section>
 
-        {/* FEATURED PROPERTIES SECTION (New) */}
+        {/* FEATURED PROPERTIES SECTION */}
         <section className="bg-slate-50 py-24 border-t border-slate-200">
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex items-center justify-between mb-12">
@@ -99,33 +101,35 @@ export default function Page() {
                 <h2 className="text-3xl font-bold text-slate-900">Featured Assets</h2>
                 <p className="text-slate-500 mt-2">Premium properties currently open for investment.</p>
               </div>
-              <button className="hidden md:flex text-blue-600 font-bold hover:underline">View all properties →</button>
+              <Link href="/marketplace" className="hidden md:flex text-blue-600 font-bold hover:underline">
+                View all properties →
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {/* Property Card 1 */}
+              {/* Property 1 */}
               <PropertyCard 
                 title="The Malibu Modern" 
                 location="Malibu, California" 
                 price="$14,500,000" 
                 sharePrice="$50"
-                imageColor="bg-slate-200"
+                imageSrc="https://images.unsplash.com/photo-1600596542815-2a4d9f0152ba?auto=format&fit=crop&w=800&q=80"
               />
-              {/* Property Card 2 */}
+              {/* Property 2 */}
               <PropertyCard 
                 title="Aspen Ski Lodge" 
                 location="Aspen, Colorado" 
                 price="$8,200,000" 
                 sharePrice="$50"
-                imageColor="bg-slate-300"
+                imageSrc="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
               />
-              {/* Property Card 3 */}
+              {/* Property 3 */}
               <PropertyCard 
                 title="Miami Penthouse" 
                 location="Miami, Florida" 
                 price="$5,900,000" 
                 sharePrice="$50"
-                imageColor="bg-slate-200"
+                imageSrc="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
               />
             </div>
           </div>
@@ -153,49 +157,56 @@ function StatCard({ icon, value, label }: { icon: any, value: string, label: str
   );
 }
 
-function PropertyCard({ title, location, price, sharePrice, imageColor }: any) {
+function PropertyCard({ title, location, price, sharePrice, imageSrc }: any) {
   return (
-    <div className="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-lg hover:shadow-xl transition-all group cursor-pointer">
-      {/* Placeholder Image Area */}
-      <div className={`h-64 ${imageColor} relative flex items-center justify-center text-slate-400 group-hover:opacity-90 transition-opacity`}>
-        <Home className="w-16 h-16 opacity-20" />
-        <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-xs font-bold text-emerald-600">
-          OPEN FOR FUNDING
-        </span>
-      </div>
-      
-      <div className="p-6">
-        <h3 className="text-xl font-bold text-slate-900 mb-1">{title}</h3>
-        <div className="flex items-center text-slate-500 text-sm mb-4">
-          <MapPin className="w-4 h-4 mr-1" />
-          {location}
+    <Link href="/property/details" className="block group">
+      <div className="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+        
+        {/* Real Image Area */}
+        <div className="relative h-64 w-full overflow-hidden bg-slate-200">
+          <img 
+            src={imageSrc} 
+            alt={title} 
+            className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          />
+          <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-xs font-bold text-emerald-600 shadow-sm">
+            OPEN FOR FUNDING
+          </div>
         </div>
         
-        <div className="grid grid-cols-3 gap-4 py-4 border-t border-slate-100 mb-4">
-          <div className="text-center">
-            <Bed className="w-5 h-5 mx-auto text-slate-400 mb-1" />
-            <span className="text-xs font-bold text-slate-700">5 Bed</span>
+        <div className="p-6">
+          <h3 className="text-xl font-bold text-slate-900 mb-1">{title}</h3>
+          <div className="flex items-center text-slate-500 text-sm mb-4">
+            <MapPin className="w-4 h-4 mr-1" />
+            {location}
           </div>
-          <div className="text-center">
-            <Bath className="w-5 h-5 mx-auto text-slate-400 mb-1" />
-            <span className="text-xs font-bold text-slate-700">4 Bath</span>
-          </div>
-          <div className="text-center">
-            <Square className="w-5 h-5 mx-auto text-slate-400 mb-1" />
-            <span className="text-xs font-bold text-slate-700">4,200 sqft</span>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between">
-            <div>
-                <p className="text-xs text-slate-500 font-semibold uppercase">Share Price</p>
-                <p className="text-lg font-bold text-blue-600">{sharePrice}</p>
+          
+          <div className="grid grid-cols-3 gap-4 py-4 border-t border-slate-100 mb-4">
+            <div className="text-center">
+              <Bed className="w-5 h-5 mx-auto text-slate-400 mb-1" />
+              <span className="text-xs font-bold text-slate-700">5 Bed</span>
             </div>
-            <button className="bg-slate-900 text-white px-5 py-2 rounded-xl font-bold text-sm hover:bg-slate-800 transition-colors">
-                View Details
-            </button>
+            <div className="text-center">
+              <Bath className="w-5 h-5 mx-auto text-slate-400 mb-1" />
+              <span className="text-xs font-bold text-slate-700">4 Bath</span>
+            </div>
+            <div className="text-center">
+              <Square className="w-5 h-5 mx-auto text-slate-400 mb-1" />
+              <span className="text-xs font-bold text-slate-700">4,200 sqft</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between">
+              <div>
+                  <p className="text-xs text-slate-500 font-semibold uppercase">Share Price</p>
+                  <p className="text-lg font-bold text-blue-600">{sharePrice}</p>
+              </div>
+              <button className="bg-slate-900 text-white px-5 py-2 rounded-xl font-bold text-sm hover:bg-blue-600 transition-colors">
+                  View Details
+              </button>
+          </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
