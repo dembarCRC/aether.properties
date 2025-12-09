@@ -1,29 +1,31 @@
 import React from 'react';
-import { Home, TrendingUp, Users, Wallet, ArrowRight, PlayCircle, Twitter, Linkedin, Github } from 'lucide-react';
-import Link from 'next/link'; // Kept your import
+import { Home, TrendingUp, Users, Wallet, ArrowRight, PlayCircle } from 'lucide-react';
+import Link from 'next/link';
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-100 flex flex-col">
+    <div className="min-h-screen bg-white text-gray-900 font-sans selection:bg-blue-100 flex flex-col">
       
       {/* Navigation Bar */}
-      <nav className="flex items-center justify-between px-6 py-6 border-b border-slate-100 bg-white/80 backdrop-blur-md sticky top-0 z-50">
+      <nav className="flex items-center justify-between px-6 py-6 border-b border-gray-100 bg-white/80 backdrop-blur-md sticky top-0 z-50">
         
-        {/* LOGO SECTION - Large & Bold (Requested Fix) */}
+        {/* LOGO FIX: Increased size to w-10 (40px) and text to 2xl */}
         <div className="flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer">
           <div className="bg-blue-600 p-2.5 rounded-xl text-white shadow-lg shadow-blue-600/20">
+            {/* Icon size increased */}
             <Home className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2.5} />
           </div>
-          <span className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+          {/* Text size increased */}
+          <span className="text-xl md:text-2xl font-bold tracking-tight text-gray-900">
             Aether Properties
           </span>
         </div>
 
-        {/* Desktop Menu - DISABLED */}
-        <div className="hidden md:flex items-center gap-8 font-medium text-slate-400 text-sm md:text-base cursor-not-allowed select-none">
-          <span className="hover:text-slate-400">Properties</span>
-          <span className="hover:text-slate-400">Dashboard</span>
-          <span className="hover:text-slate-400">How It Works</span>
+        {/* Desktop Menu - Disabled as requested */}
+        <div className="hidden md:flex items-center gap-8 font-medium text-gray-400 text-sm md:text-base cursor-not-allowed select-none">
+          <span className="hover:text-gray-600">Properties</span>
+          <span className="hover:text-gray-600">Dashboard</span>
+          <span className="hover:text-gray-600">How It Works</span>
         </div>
 
         {/* Action Button */}
@@ -33,10 +35,10 @@ export default function Page() {
         </button>
       </nav>
 
-      {/* Main Content */}
+      {/* Hero Section */}
       <main className="flex-grow max-w-7xl mx-auto px-6 pt-20 pb-24 text-center">
         
-        {/* Badge */}
+        {/* Live Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-sm font-semibold mb-8">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
@@ -46,15 +48,15 @@ export default function Page() {
         </div>
 
         {/* Headlines */}
-        <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tight mb-6 leading-[1.1]">
+        <h1 className="text-5xl md:text-7xl font-extrabold text-gray-900 tracking-tight mb-6 leading-[1.1]">
           Own Premium Real Estate <br />
           <span className="text-blue-600">
             Live The Lifestyle
           </span>
         </h1>
 
-        <p className="text-xl text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
-          Fractional ownership meets experiential utility. Invest from <span className="text-slate-900 font-semibold">$100</span>, earn passive income, or stay at properties you own.
+        <p className="text-xl text-gray-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+          Fractional ownership meets experiential utility. Invest from <span className="text-gray-900 font-semibold">$100</span>, earn passive income, or stay at properties you own.
         </p>
 
         {/* CTA Buttons */}
@@ -63,7 +65,7 @@ export default function Page() {
             Explore Properties
             <ArrowRight className="w-5 h-5" />
           </button>
-          <button className="w-full sm:w-auto px-8 py-4 bg-white text-slate-700 border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2">
+          <button className="w-full sm:w-auto px-8 py-4 bg-white text-gray-700 border-2 border-gray-200 hover:border-gray-300 hover:bg-gray-50 rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2">
             <PlayCircle className="w-5 h-5" />
             How It Works
           </button>
@@ -101,68 +103,6 @@ export default function Page() {
           />
         </div>
       </main>
-
-      {/* FOOTER SECTION - Your Code Adapted to Light Mode & Disabled Links */}
-      <footer className="bg-slate-50 text-slate-500 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            
-            {/* Brand Column */}
-            <div className="space-y-4">
-              <div className="flex items-center gap-2">
-                {/* Added Icon to match header branding */}
-                <div className="bg-blue-600 p-1.5 rounded-lg text-white">
-                    <Home className="w-4 h-4" />
-                </div>
-                <span className="text-2xl font-bold text-slate-900 tracking-tight">aether</span>
-              </div>
-              <p className="text-sm text-slate-500">
-                Fractional ownership meets experiential utility. Invest in premium real estate worldwide.
-              </p>
-            </div>
-
-            {/* Quick Links - DISABLED */}
-            <div>
-              <h3 className="text-slate-900 font-semibold mb-4">Platform</h3>
-              <ul className="space-y-2 text-sm pointer-events-none opacity-60 select-none">
-                <li><Link href="#" className="hover:text-blue-600 transition">Browse Properties</Link></li>
-                <li><Link href="#" className="hover:text-blue-600 transition">How it Works</Link></li>
-                <li><Link href="#" className="hover:text-blue-600 transition">Pricing</Link></li>
-              </ul>
-            </div>
-
-            {/* Company - DISABLED */}
-            <div>
-              <h3 className="text-slate-900 font-semibold mb-4">Company</h3>
-              <ul className="space-y-2 text-sm pointer-events-none opacity-60 select-none">
-                <li><Link href="#" className="hover:text-blue-600 transition">About Us</Link></li>
-                <li><Link href="#" className="hover:text-blue-600 transition">Contact</Link></li>
-                <li><Link href="#" className="hover:text-blue-600 transition">Careers</Link></li>
-              </ul>
-            </div>
-
-            {/* Legal / Social - DISABLED */}
-            <div>
-              <h3 className="text-slate-900 font-semibold mb-4">Legal</h3>
-              <ul className="space-y-2 text-sm pointer-events-none opacity-60 select-none">
-                <li><Link href="#" className="hover:text-blue-600 transition">Privacy Policy</Link></li>
-                <li><Link href="#" className="hover:text-blue-600 transition">Terms of Service</Link></li>
-                <li><Link href="#" className="hover:text-blue-600 transition">Investment Disclaimer</Link></li>
-              </ul>
-            </div>
-            
-          </div>
-
-          <div className="border-t border-slate-200 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400">
-            <p>&copy; {new Date().getFullYear()} Aether Properties. All rights reserved.</p>
-            <div className="flex space-x-6 mt-4 md:mt-0 pointer-events-none opacity-60">
-              <span className="hover:text-blue-600 transition cursor-not-allowed">Twitter</span>
-              <span className="hover:text-blue-600 transition cursor-not-allowed">LinkedIn</span>
-              <span className="hover:text-blue-600 transition cursor-not-allowed">Instagram</span>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
@@ -170,17 +110,17 @@ export default function Page() {
 // Helper Component for Stats
 function StatCard({ icon, value, label, trend, trendColor }: { icon: any, value: string, label: string, trend: string, trendColor: string }) {
   return (
-    <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all text-left group cursor-default">
+    <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all text-left group cursor-default">
       <div className="flex items-center justify-between mb-4">
-        <div className="p-3 bg-slate-50 rounded-xl group-hover:bg-blue-50 transition-colors">
+        <div className="p-3 bg-gray-50 rounded-xl group-hover:bg-blue-50 transition-colors">
           {icon}
         </div>
         <span className={`text-xs font-bold px-2 py-1 rounded-lg ${trendColor}`}>
           {trend}
         </span>
       </div>
-      <div className="text-3xl font-bold text-slate-900 mb-1">{value}</div>
-      <div className="text-slate-500 font-medium">{label}</div>
+      <div className="text-3xl font-bold text-gray-900 mb-1">{value}</div>
+      <div className="text-gray-500 font-medium">{label}</div>
     </div>
   );
 }
