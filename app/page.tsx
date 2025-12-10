@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Home, TrendingUp, Users, Wallet, ArrowRight, PlayCircle, MapPin, Bed, Bath, Square, ArrowLeft, Globe, Database, Zap, Shield, X, AlertCircle } from 'lucide-react';
+import { Home, TrendingUp, Users, Wallet, ArrowRight, PlayCircle, MapPin, Bed, Bath, Square, ArrowLeft, Globe, Database, Zap, Shield, X, AlertCircle, Menu } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -124,6 +124,7 @@ export default function Page() {
   const [currentPage, setCurrentPage] = useState<'home' | 'developers' | 'dashboard'>('home');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // --- LOGIN MODAL ---
   const LoginModal = () => (
@@ -894,7 +895,56 @@ export default function Page() {
             <span>Dashboard</span>
           </button>
         )}
-      </nav>
+                {/* Mobile Menu Button */}
+        <button 
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="lg:hidden text-slate-900"
+        >
+          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+
+      {/* Mobile Menu Dropdown */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-white border-b border-slate-200">
+          <div className="px-6 py-4 space-y-3">
+            <Link href="#" onClick={() => setMobileMenuOpen(false)} className="block text-slate-600 hover:text-blue-600 py-2 font-medium">
+              Marketplace
+            </Link>
+            <button onClick={() => { setCurrentPage('developers'); setMobileMenuOpen(false); }} className="block w-full text-left text-slate-600 hover:text-blue-600 py-2 font-medium">
+              For Developers
+            </button>
+            <Link href="#" onClick={() => setMobileMenuOpen(false)} className="block text-slate-600 hover:text-blue-600 py-2 font-medium">
+              About
+            </Link>
+            {isLoggedIn && (
+              <button onClick={() => { setCurrentPage('dashboard'); setMobileMenuOpen(false); }} className="block w-full text-left text-blue-600 hover:text-blue-700 py-2 font-bold">
+                Dashboard
+              </button>
+            )}
+            <div className="pt-3 border-t border-slate-200">
+              {!isLoggedIn ? (
+                <button 
+                  onClick={() => { setShowLoginModal(true); setMobileMenuOpen(false); }}
+                  className="w-full bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-700 transition-colors flex items-center justify-center gap-2"
+                >
+                  <Wallet className="w-5 h-5" />
+                  Connect Wallet
+                </button>
+              ) : (
+                <button 
+                  onClick={() => { setCurrentPage('dashboard'); setMobileMenuOpen(false); }}
+                  className="w-full bg-slate-900 text-white px-6 py-3 rounded-xl font-bold hover:bg-slate-800 transition-colors flex items-center justify-center gap-2"
+                >
+                  <div className="w-5 h-5 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center text-xs font-bold">
+                    AC
+                  </div>
+                  Go to Dashboard
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       <main className="flex-grow">
         
