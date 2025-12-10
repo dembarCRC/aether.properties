@@ -652,7 +652,7 @@ export default function Page() {
           </div>
         </section>
 
-        {/* --- RESTORED: UNFAIR ADVANTAGE (MOAT) --- */}
+        {/* --- UNFAIR ADVANTAGE (MOAT) --- */}
         <section className="bg-gradient-to-br from-slate-900 to-slate-800 py-24 text-white">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-16">
@@ -671,7 +671,7 @@ export default function Page() {
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all">
                 <Zap className="w-12 h-12 text-emerald-400 mb-4" />
                 <h3 className="text-xl font-bold mb-2">Dual-Utility + Floating</h3>
-                [cite_start]<p className="text-slate-300 text-sm mb-3">Yield + Lifestyle + Floating Equity combined [cite: 1009]</p>
+                <p className="text-slate-300 text-sm mb-3">Yield + Lifestyle + Floating Equity combined</p>
                 <div className="text-xs text-emerald-400 font-bold">IMPOSSIBLE to copy</div>
               </div>
 
@@ -707,7 +707,7 @@ export default function Page() {
           </div>
         </section>
 
-        {/* --- RESTORED: MARKET TAILWINDS --- */}
+        {/* --- MARKET TAILWINDS --- */}
         <section className="py-24 bg-white">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-16">
@@ -719,31 +719,31 @@ export default function Page() {
               <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
                 <div className="text-4xl mb-4">🏛️</div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">Pro-Crypto Policy</h3>
-                [cite_start]<p className="text-slate-600">Trump's executive orders (Jan 2025) + SEC Chair Gensler predicts full tokenization by 2027[cite: 1014].</p>
+                <p className="text-slate-600">Trump's executive orders (Jan 2025) + SEC Chair Gensler predicts full tokenization by 2027.</p>
               </div>
 
               <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
                 <div className="text-4xl mb-4">🏦</div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">Institutional Adoption</h3>
-                <p className="text-slate-600">BlackRock BUIDL: $2.9B in tokenized assets. [cite_start]JPMorgan, Goldman Sachs entering RWA space[cite: 1012].</p>
+                <p className="text-slate-600">BlackRock BUIDL: $2.9B in tokenized assets. JPMorgan, Goldman Sachs entering RWA space.</p>
               </div>
 
               <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
                 <div className="text-4xl mb-4">💼</div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">Remote Work Revolution</h3>
-                [cite_start]<p className="text-slate-600">40M digital nomads today → projected 1B "work-from-anywhere" by 2035[cite: 1013].</p>
+                <p className="text-slate-600">40M digital nomads today → projected 1B "work-from-anywhere" by 2035.</p>
               </div>
 
               <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
                 <div className="text-4xl mb-4">📈</div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">RWA Growth</h3>
-                [cite_start]<p className="text-slate-600">Tokenized real estate: $16B today → $4T by 2035 (Deloitte)[cite: 1011].</p>
+                <p className="text-slate-600">Tokenized real estate: $16B today → $4T by 2035 (Deloitte).</p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* --- RESTORED: CTA SECTION --- */}
+        {/* --- CTA SECTION --- */}
         <section className="bg-gradient-to-br from-blue-600 to-indigo-600 py-24 text-white">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <h2 className="text-5xl font-bold mb-6">Ready to Invest?</h2>
