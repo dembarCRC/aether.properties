@@ -604,17 +604,18 @@ export default function Page() {
       <NotificationToast />
       <nav className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-white/95 backdrop-blur-md sticky top-0 z-50">
         
-        {/* LOGO RESTORED */}
+        {/* LOGO RESTORED - SIZED FOR NAVBAR */}
         <Link href="/" className="flex items-center gap-4 hover:opacity-90 transition-opacity">
-          <div className="relative h-20 w-48"> 
+          <div className="relative h-16 w-16"> 
              <Image 
                src="/logo.png" 
                alt="Aether Properties" 
                fill
-               className="object-contain object-left"
+               className="object-contain"
                priority
              />
           </div>
+          <span className="text-xl font-bold text-slate-900 hidden md:block">Aether</span>
         </Link>
 
         <div className="hidden lg:flex items-center gap-10 font-medium text-slate-500 text-lg">
@@ -651,6 +652,46 @@ export default function Page() {
           </div>
         </section>
 
+        {/* --- RESTORED: UNFAIR ADVANTAGE (MOAT) --- */}
+        <section className="bg-gradient-to-br from-slate-900 to-slate-800 py-24 text-white">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold mb-4">Our Unfair Advantage</h2>
+              <p className="text-xl text-slate-300">Four moats that make us impossible to replicate</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all">
+                <Database className="w-12 h-12 text-blue-400 mb-4" />
+                <h3 className="text-xl font-bold mb-2">Data Network Effect</h3>
+                <p className="text-slate-300 text-sm mb-3">Every booking creates proprietary demand data</p>
+                <div className="text-xs text-blue-400 font-bold">24-36 months to replicate</div>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all">
+                <Zap className="w-12 h-12 text-emerald-400 mb-4" />
+                <h3 className="text-xl font-bold mb-2">Dual-Utility + Floating</h3>
+                [cite_start]<p className="text-slate-300 text-sm mb-3">Yield + Lifestyle + Floating Equity combined [cite: 1009]</p>
+                <div className="text-xs text-emerald-400 font-bold">IMPOSSIBLE to copy</div>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all">
+                <TrendingUp className="w-12 h-12 text-purple-400 mb-4" />
+                <h3 className="text-xl font-bold mb-2">Polygon Advantage</h3>
+                <p className="text-slate-300 text-sm mb-3">$0.01 transactions vs $50 on Ethereum</p>
+                <div className="text-xs text-purple-400 font-bold">Full migration pain</div>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all">
+                <Shield className="w-12 h-12 text-amber-400 mb-4" />
+                <h3 className="text-xl font-bold mb-2">Brand Lock-in</h3>
+                <p className="text-slate-300 text-sm mb-3">Community + experiences = sticky users</p>
+                <div className="text-xs text-amber-400 font-bold">3-5 years to replicate</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* FEATURED PROPERTIES SECTION */}
         <section id="properties" className="bg-slate-50 py-24 border-t border-slate-200">
           <div className="max-w-7xl mx-auto px-6">
@@ -662,6 +703,63 @@ export default function Page() {
               {PROPERTIES.map((property) => (
                 <PropertyCard key={property.id} data={property} onClick={() => setSelectedProperty(property)} />
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* --- RESTORED: MARKET TAILWINDS --- */}
+        <section className="py-24 bg-white">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold text-slate-900 mb-4">Perfect Timing</h2>
+              <p className="text-xl text-slate-500">Major market tailwinds accelerating tokenized real estate</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+                <div className="text-4xl mb-4">🏛️</div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">Pro-Crypto Policy</h3>
+                [cite_start]<p className="text-slate-600">Trump's executive orders (Jan 2025) + SEC Chair Gensler predicts full tokenization by 2027[cite: 1014].</p>
+              </div>
+
+              <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+                <div className="text-4xl mb-4">🏦</div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">Institutional Adoption</h3>
+                <p className="text-slate-600">BlackRock BUIDL: $2.9B in tokenized assets. [cite_start]JPMorgan, Goldman Sachs entering RWA space[cite: 1012].</p>
+              </div>
+
+              <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+                <div className="text-4xl mb-4">💼</div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">Remote Work Revolution</h3>
+                [cite_start]<p className="text-slate-600">40M digital nomads today → projected 1B "work-from-anywhere" by 2035[cite: 1013].</p>
+              </div>
+
+              <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+                <div className="text-4xl mb-4">📈</div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">RWA Growth</h3>
+                [cite_start]<p className="text-slate-600">Tokenized real estate: $16B today → $4T by 2035 (Deloitte)[cite: 1011].</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* --- RESTORED: CTA SECTION --- */}
+        <section className="bg-gradient-to-br from-blue-600 to-indigo-600 py-24 text-white">
+          <div className="max-w-4xl mx-auto px-6 text-center">
+            <h2 className="text-5xl font-bold mb-6">Ready to Invest?</h2>
+            <p className="text-2xl mb-12 opacity-90">
+              Join 2,500+ investors on the waitlist for our mainnet launch
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button className="px-10 py-5 bg-white text-blue-600 rounded-2xl font-bold text-xl hover:bg-slate-100 transition-all shadow-2xl">
+                Join Waitlist
+              </button>
+              <button 
+                onClick={() => setCurrentPage('developers')}
+                className="px-10 py-5 bg-transparent border-2 border-white text-white rounded-2xl font-bold text-xl hover:bg-white/10 transition-all"
+              >
+                For Developers →
+              </button>
             </div>
           </div>
         </section>
