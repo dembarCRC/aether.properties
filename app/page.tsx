@@ -603,11 +603,20 @@ export default function Page() {
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-100 flex flex-col">
       <NotificationToast />
       <nav className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-white/95 backdrop-blur-md sticky top-0 z-50">
+        
+        {/* LOGO RESTORED */}
         <Link href="/" className="flex items-center gap-4 hover:opacity-90 transition-opacity">
-          <div className="relative w-40 h-12 flex items-center">
-             <span className="text-2xl font-extrabold tracking-tighter text-slate-900">AETHER<span className="text-blue-600">.</span></span>
+          <div className="relative h-20 w-48"> 
+             <Image 
+               src="/logo.png" 
+               alt="Aether Properties" 
+               fill
+               className="object-contain object-left"
+               priority
+             />
           </div>
         </Link>
+
         <div className="hidden lg:flex items-center gap-10 font-medium text-slate-500 text-lg">
           <Link href="#" className="hover:text-blue-600 transition-colors">Marketplace</Link>
           <button onClick={() => setCurrentPage('developers')} className="hover:text-blue-600 transition-colors">For Developers</button>
@@ -663,7 +672,15 @@ export default function Page() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
             <div>
-              <div className="text-2xl font-bold mb-4">Aether Properties</div>
+              {/* LARGE LOGO FOR BRANDING */}
+              <div className="relative w-64 h-64 mb-6"> 
+                <Image 
+                  src="/logo.png" 
+                  alt="Aether Properties" 
+                  fill
+                  className="object-contain object-left"
+                />
+              </div>
               <p className="text-slate-400 text-sm">Democratizing access to premium real estate through blockchain technology</p>
             </div>
             <div>
