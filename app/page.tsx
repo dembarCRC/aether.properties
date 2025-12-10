@@ -895,13 +895,14 @@ export default function Page() {
             <span>Dashboard</span>
           </button>
         )}
-                {/* Mobile Menu Button */}
+        {/* Mobile Menu Button */}
         <button 
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="lg:hidden text-slate-900"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
+      </nav>
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
